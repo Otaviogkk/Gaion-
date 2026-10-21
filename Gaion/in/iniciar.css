@@ -1,12 +1,4 @@
 
-:root {
-    --bg-main: #FFFFFF;
-    --bg-sec: #e9e1db;
-    --text-main: #310000;
-    --text-accent: #531D1A;
-    --card-bg: #fdfbf9;
-}
-
 body{
   background-color: rgba(216, 195, 181, 0.4);
   background-image: url("../imagens/fundo.png");
@@ -28,11 +20,11 @@ main{
   width: 93vw;
   height: 50vh;
   margin: auto;
-  margin-top: min(10px, 1.2vh);
+  margin-top: 0;
   position: relative;
   overflow: hidden;
-  
-  }
+  border-radius: 0 0 8px 8px;
+}
 
 .slide {
   position: absolute;
@@ -293,6 +285,36 @@ main{
     flex-grow: 1;
 }
 
+.itema .card-body .card-ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: transparent;
+    color: var(--text-accent);
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    position: relative;
+    border-bottom: 1px solid var(--br-sec);
+    padding-bottom: 5px;
+}
+
+.itema .card-body .card-ticker-wrap .card-ticker {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: cardTicker 32s linear infinite;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: "Chakra Petch", Georgia, serif;
+}
+@keyframes cardTicker {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+}
+.itema .card-body .localização{
+  display: flex;
+  gap: 8px;
+}
 .itema .terrain-type {
     display: inline-block;
     align-self: flex-start;
@@ -308,15 +330,17 @@ main{
 }
 
 .itema .location {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 0.9rem;
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--bg-sec);
+    border: 2px solid var(--text-main);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
     color: var(--text-main);
-    margin-bottom: 15px;
-    line-height: 1.4;
-    font-weight: 600;
-    text-align: left;
+    text-transform: uppercase;
+    margin-bottom: 10px;
 }
 
 .itema .dimensions-grid {
@@ -377,6 +401,62 @@ main{
     background: linear-gradient(90deg, rgba(83, 29, 26, 1) 0%, rgba(49, 0, 0, 1) 100%);
 }
 
+.ticker-wrap {
+  width: 93vw;
+  margin: 0 auto;
+  margin-top: min(10px, 1.2vh);
+  margin-bottom: -30px;
+  background-color: var(--text-main);
+  color: #fff;
+  padding: 10px 0;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  box-sizing: border-box;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
+
+.ticker {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: ticker 100s linear infinite;
+  font-family: "Chakra Petch", Georgia, serif;
+  font-size: 16px;
+}
+
+.ticker:hover {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: inline-block;
+  padding: 0 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.ticker-item:hover {
+  color: #f7a9a9;
+}
+
+.ticker-item:hover .ticker-link {
+  text-decoration: underline;
+}
+
+.ticker-item .destaque-label {
+  color: var(--br-sec);
+  margin-right: 5px;
+}
+
+@keyframes ticker {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
 @media (max-width: 768px) and (orientation: portrait){
   body{
     background-image: url("../../imagens/fundo2.png");
@@ -391,7 +471,11 @@ main{
   width: 100vw;
   height: 40vh;
   margin: auto;
-  margin-top: min(10px, 1.2vh);
+  margin-top: 0;
+  border-radius: 0 0 8px 8px;
+  }
+  .ticker-wrap {
+    width: 100vw;
   }
 .total{
   width: 93vw;
@@ -449,7 +533,11 @@ main{
   width: 100vw;
   height: 40vh;
   margin: auto;
-  margin-top: min(10px, 1.2vh);
+  margin-top: 0;
+  border-radius: 0 0 8px 8px;
+  }
+  .ticker-wrap {
+    width: 100vw;
   }
 .total{
   width: 93vw;
@@ -462,8 +550,8 @@ main{
 }
 .itema img{
  min-width: none;
-  min-width: 70vw;
-  max-height: 22vh;
+  min-width: 35vw;
+  max-height: 33vh;
 }
 .item {
   width: calc(100% / 1); /* 3 por vez */

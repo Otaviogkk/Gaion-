@@ -1,4 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Verificar se o usuário está logado e se é vendedor
+  const usuarioLogadoStr = localStorage.getItem("usuarioLogado");
+  if (!usuarioLogadoStr) {
+    alert("Você precisa fazer login para acessar o painel.");
+    window.location.href = "../../Conta/login/login.html";
+    return;
+  }
+  
+  const usuarioLogado = JSON.parse(usuarioLogadoStr);
+  if (!usuarioLogado.is_vendedor) {
+    alert("Acesso negado. Apenas contas de Vendedor podem acessar o painel financeiro.");
+    window.location.href = "../../in/iniciar.html";
+    return;
+  }
+
   // Elementos de exibição
   const valorEl = document.getElementById("valor");
   const vendidosEl = document.getElementById("vendidos");

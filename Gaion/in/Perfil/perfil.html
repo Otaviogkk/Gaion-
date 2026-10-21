@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../Universal/global.css">
+  <link rel="stylesheet" href="../../Universal/sidebar.css">
+  <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+
+    <div class="content">
+    <footer class="barra">
+      <form class="busca">
+        <input type="text" id="pequisa">
+        <div class="incone"><svg width="30" height="30" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 13 L9.30405 9.30405 M9.30405 9.30405C9.68324 8.92486 9.98403 8.47469 10.1893 7.97925C10.3945 7.48382 10.5001 6.95281 10.5001 6.41655C10.5001 5.88029 10.3945 5.34928 10.1893 4.85385C9.98403 4.35841 9.68324 3.90824 9.30405 3.52905C8.92486 3.14986 8.47469 2.84907 7.97925 2.64385C7.48382 2.43863 6.95281 2.33301 6.41655 2.33301C5.88029 2.33301 5.34928 2.43863 4.85385 2.64385C4.35841 2.84907 3.90824 3.14986 3.52905 3.52905C2.76324 4.29486 2.33301 5.33353 2.33301 6.41655C2.33301 7.49957 2.76324 8.53824 3.52905 9.30405C4.29486 10.0699 5.33353 10.5001 6.41655 10.5001C7.49957 10.5001 8.53824 10.0699 9.30405 9.30405Z" stroke="#A0776F" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+      </form>
+      <div class="text-content">
+        <div class="text"><span>Como funciona</span></div>
+        <div class="text"><span>Para Vendedores</span></div>
+        <div class="text"><span>Para Compradores</span></div>
+      </div>
+      </footer>
+<main>
+  <div class="centro">
+<div class="perfil-container">
+  <h1 style="margin-bottom: 10px;">Meu Perfil</h1>
+
+  <div class="perfil-card">
+    <div class="perfil-header">
+      <div class="avatar">
+        <svg viewBox="0 0 28 27" fill="none" xmlns="http://www.w3.org/2000/svg" width="45" height="45"><path d="M14 0C21.732 0 28 6.24884 28 13.957L27.9951 14.3164C27.8035 21.8305 21.6112 27 14 27C6.3888 27 0.196501 21.8305 0.00488281 14.3164L0 13.957C0 6.24884 6.26801 0 14 0ZM14 2C7.36677 2 2 7.35921 2 13.957C2.00002 16.5285 2.83216 18.8095 4.26562 20.6221C5.37688 19.8792 6.67799 19.4747 8.01953 19.4746H19.1289C20.5697 19.4746 22.2901 19.9427 23.5947 20.7939C25.1135 18.9547 26 16.6106 26 13.957C26 7.35921 20.6332 2 14 2ZM14.0547 6C15.6606 6 17.2014 6.6094 18.3369 7.69336C19.4722 8.77728 20.1104 10.2475 20.1104 11.7803C20.1103 13.3131 19.4723 14.7833 18.3369 15.8672C17.2014 16.9511 15.6606 17.5596 14.0547 17.5596C12.4489 17.5595 10.9089 16.9511 9.77344 15.8672C8.63797 14.7833 8.00008 13.3131 8 11.7803C8 10.2474 8.63805 8.7773 9.77344 7.69336C10.9089 6.60947 12.4489 6.00008 14.0547 6Z" fill="#531D1A"/></svg>
+      </div>
+      <div class="user-info">
+        <h2 id="perfil-nome-topo">Usuário Gaion</h2>
+        <p id="perfil-email">usuario@gaion.com.br</p>
+      </div>
+      <button class="btn-editar">Editar Perfil</button>
+    </div>
+
+    <div class="perfil-details">
+      <div class="info-group">
+        <label>Nome Completo</label>
+        <p id="perfil-nome-detalhe">Usuário Gaion da Silva</p>
+      </div>
+      <div class="info-group">
+        <label>Telefone</label>
+        <p>(11) 99999-9999</p>
+      </div>
+      <div class="info-group">
+        <label>Endereço</label>
+        <p>Rua dos Terrenos, 123 - Centro, SP</p>
+      </div>
+      <div class="info-group">
+        <label>Data de Nascimento</label>
+        <p id="perfil-nascimento">--/--/----</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="perfil-stats">
+    <div class="cards" id="terrenos-salvos">
+      <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960" fill="#531D1A"><path d="M200-120v-640q0-33 23.5-56.5T280-840h400q33 0 56.5 23.5T760-760v640L480-240 200-120Zm80-122 200-86 200 86v-518H280v518Zm0-518h400-400Z"/></svg>
+      <div class="cards-text">
+        <span>Terrenos Salvos</span>
+        <span id="salvos">12</span>
+      </div>
+    </div>
+
+    <div class="cards" id="terrenos-anunciados" style="display: none;">
+      <svg  viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.98892 3.60942C7.79212 3.61098 7.60419 3.65461 7.46508 3.73102L0.221077 7.70638C0.150834 7.74491 0.095113 7.79065 0.057096 7.841C0.0190791 7.89135 -0.000488281 7.94532 -0.000488281 7.99982C-0.000488281 8.05432 0.0190791 8.10828 0.057096 8.15863C0.095113 8.20898 0.150834 8.25473 0.221077 8.29326L7.46508 12.2686C7.53528 12.3072 7.61864 12.3377 7.71039 12.3586C7.80214 12.3795 7.90048 12.3902 7.9998 12.3902C8.09911 12.3902 8.19745 12.3795 8.2892 12.3586C8.38095 12.3377 8.46431 12.3072 8.53452 12.2686L15.7785 8.29326C15.8488 8.25473 15.9045 8.20898 15.9425 8.15863C15.9805 8.10828 16.0001 8.05432 16.0001 7.99982C16.0001 7.94532 15.9805 7.89135 15.9425 7.841C15.9045 7.79065 15.8488 7.74491 15.7785 7.70638L8.53452 3.73102C8.46302 3.69175 8.3779 3.66075 8.28418 3.63987C8.19046 3.61898 8.09006 3.60862 7.98892 3.60942ZM7.9998 4.61102L9.39388 5.37614C9.19485 5.45216 9.00197 5.54336 8.81692 5.64894C8.3646 5.90654 7.94364 6.25278 7.69788 6.7107C6.72236 6.5571 5.72572 6.46462 4.743 6.39822L7.9998 4.61102ZM10.4473 5.95422L14.1752 7.99982L12.9529 8.67038C11.7028 7.73278 10.1801 7.19198 8.56236 6.86398C8.72524 6.67598 8.95452 6.49118 9.2126 6.34414C9.6014 6.12286 10.0505 5.98782 10.3267 5.9755C10.3677 5.97464 10.4084 5.96746 10.4473 5.95422ZM3.44044 7.11326C3.46693 7.12018 3.49405 7.12436 3.5214 7.12574C6.62956 7.29694 9.92956 7.60222 12.1732 9.09822L11.6398 9.39102C10.4251 8.60718 9.03148 8.03838 7.29916 8.1283C6.2662 8.1819 5.11196 8.4715 3.80476 9.08638L1.82476 7.99982L3.44044 7.11326ZM7.80172 8.88606C8.96492 8.90814 9.9262 9.2915 10.8353 9.83262L7.9998 11.3886L4.68412 9.56894C5.88828 9.0659 6.90492 8.8691 7.80172 8.88606Z" fill="#531D1A"/>
+</svg>
+      <div class="cards-text">
+        <span>Terrenos Cadastrados</span> 
+        <span id="anunciados">3</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+</main>
+</div>
+  <script src="../../Universal/sidebar.js" data-prefix="../../"></script>
+  <script src="perfil.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+
+body{
+ background-color: rgba(216, 195, 181, 0.4);
+}
+main{
+  display: grid;
+  place-items: center;
+  width: auto;
+}
+
+.container{
+  display: grid;
+  width: 80vw;
+  background: #fdfbf9;
+  border: 2px solid #310000;
+  border-radius: 20px;
+  box-shadow: 8px 8px 0px #e9e1db;
+  padding: 35px 0px;
+  gap: 35px;
+
+}
+.bus {
+  display: flex;
+  padding: 10px 20px;
+  gap: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  border-bottom: 2px solid var(--bg-sec);
+
+}
+
+.bus .busca {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bus .busca:focus-within {
+  transform: scale(1.02);
+}
+
+.bus .busca input{
+  border-left: 5px solid #531D1A;
+}
+
+.flito-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.flito-menu-container {
+  position: absolute;
+  top: calc(100% + 15px);
+  right: 0;
+  opacity: 0;
+  width: 200px;
+  visibility: hidden;
+  transform: translateY(-15px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 101;
+}
+
+.flito-menu-container.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Chakra Petch", Georgia, serif;
+  font-weight: 600;
+  color: var(--text-main);
+  background: transparent;
+  border: none;
+}
+.filter-item:hover {
+  background: var(--bg-sec);
+  transform: translateX(4px);
+}
+.filter-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--text-accent);
+  cursor: pointer;
+}
+
+.flito-menu-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.flito-menu-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.flito-menu-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--text-accent);
+  border-radius: 10px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-bottom: 1px solid rgba(83, 29, 26, 0.1);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.filter-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.filter-title {
+  font-size: 14px;
+  color: var(--text-accent);
+  margin: 5px 12px;
+  font-family: "Chakra Petch", Georgia, serif;
+  text-transform: uppercase;
+}
+
+.flito {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-main);
+    border: 2px solid var(--text-main);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 3px 3px 0px var(--bg-sec);
+}
+
+.flito:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0px var(--text-accent);
+    border-color:black;
+    background: var(--text-accent);
+}
+
+.flito:hover svg {
+    color: var(--card-bg);
+}
+
+.flito svg {
+    width: 24px;
+    height: 24px;
+    color: var(--text-main);
+    transition: color 0.3s ease;
+}
+
+.total{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  gap: 15px;
+}
+.itema {
+    background: var(--bg-main);
+    border: 2px solid var(--text-main);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 6px 6px 0px var(--bg-sec);
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    height: 30vw;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.itema:hover {
+    transform: translateY(-5px);
+    box-shadow: 8px 8px 0px var(--text-accent);
+}
+.itema .card-image {
+    width: 100%;
+    height: calc(200px + 5vw) ;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg-sec);
+}
+
+.itema .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.itema:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.itema .price-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: var(--bg-main);
+    color: var(--text-accent);
+    padding: 6px 14px;
+    border: 2px solid var(--text-main);
+    border-radius: 25px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 2px 2px 0px var(--text-main);
+}
+
+.itema .card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.itema .card-body .card-ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: transparent;
+    color: var(--text-accent);
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    position: relative;
+    border-bottom: 1px solid var(--br-sec);
+    padding-bottom: 5px;
+}
+
+.itema .card-body .card-ticker-wrap .card-ticker {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: cardTicker 32s linear infinite;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: "Chakra Petch", Georgia, serif;
+}
+@keyframes cardTicker {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+}
+.itema .card-body .localização{
+  display: flex;
+  gap: 8px;
+}
+.itema .terrain-type {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--bg-sec);
+    border: 2px solid var(--text-main);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.itema .location {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--bg-sec);
+    border: 2px solid var(--text-main);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.itema .dimensions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.itema .dim-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--bg-sec);
+    border: 1px solid var(--text-main);
+    border-radius: 10px;
+    padding: 10px 5px;
+    text-align: center;
+}
+
+.itema .dim-item .dim-label {
+    font-size: 0.65rem;
+    color: var(--text-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    overflow-wrap: break-word;
+}
+
+.itema .dim-item .dim-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.itema .btnConsulte {
+    background: #531D1A;
+    background: linear-gradient(270deg, rgba(83, 29, 26, 1) 0%, rgba(49, 0, 0, 1) 100%);
+    color: #fff;
+    border-radius: 7px;
+    border: none;
+    height: auto;
+    min-height: 38px;
+    font-size: 20px;
+    font-family: "Chakra Petch", Georgia, serif;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    width: 100%;
+    margin-top: auto;
+}
+
+.itema .btnConsulte:hover {
+    transform: scale(1.02);
+    background: linear-gradient(90deg, rgba(83, 29, 26, 1) 0%, rgba(49, 0, 0, 1) 100%);
+}
+
+@media (max-width: 1024px) and (orientation: portrait){
+  .total{
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+.itema{
+  height: auto;
+  width: 93%;
+}
+.itema img{
+  max-height: 22vh;
+}
+}

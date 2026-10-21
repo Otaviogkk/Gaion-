@@ -93,3 +93,46 @@ if (checkbox) {
     elements.forEach(el => el.classList.toggle('Not'));
   });
 }
+
+window.cadastrar = async function(event) {
+  if (event) event.preventDefault();
+
+  const nome = document.getElementById('name').value;
+  const email = document.getElementById('e-mail').value;
+  const senha = document.getElementById('senha').value;
+  
+  const dia = document.getElementById('dia').value;
+  const mes = document.getElementById('mes').value;
+  const ano = document.getElementById('ano').value;
+  
+  const isVendedor = document.getElementById('caixinha').checked;
+  const cpf = isVendedor ? document.getElementById('cpf').value : null;
+  const id = isVendedor ? document.getElementById('ID').value : null;
+
+  if (!nome || !email || !senha || !dia || !mes || !ano) {
+    alert("Por favor, preencha todos os campos obrigatórios.");
+    return false;
+  }
+
+  try {
+    const response = await fetch('http://localhost:5000/api/cadastro', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nome, email, senha, dia, mes, ano, cpf, id })
+    });
+    
+    const data = await response.json();
+
+    if (response.ok) {
+      alert(data.mensagem);
+      window.location.href = "../login/login.html"; // Redireciona para o login
+    } else {
+      alert("Erro: " + data.erro);
+    }
+  } catch (error) {
+    console.error("Erro ao tentar cadastrar:", error);
+    alert("Erro ao tentar conectar com o servidor. Verifique se a API está rodando na porta 5000.");
+  }
+  
+  return false;
+};

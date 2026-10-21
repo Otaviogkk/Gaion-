@@ -50,6 +50,7 @@ class cliente(db.Model):
 class Terreno(db.Model):
     __tablename__ = 'terrenos'
     id = db.Column(db.Integer, primary_key=True)
+    id_usuario = db.Column(db.Integer, nullable=True) # Vincula o terreno ao usuário (vendedor)
     preco = db.Column(db.String(50))
     tipo = db.Column(db.String(50))
     endereco = db.Column(db.String(255))
@@ -90,7 +91,7 @@ def inicializar():
         
         # Define se é vendedor baseado no preenchimento do CPF ou ID da empresa
         is_vendedor = False
-        if cpf or id_empresa:
+        if cpf and id_empresa:
             is_vendedor = True
         
         # Se quiser capturar o nascimento que está no seu HTML:
@@ -134,6 +135,130 @@ def inicializar():
     # Passamos a variável 'nome' para o HTML exibir a mensagem no final, se ela existir
     return render_template('cadastro.html', nome=nome_cadastrado)
 
+@app.route('/api/cadastro', methods=['POST'])
+def api_cadastro():
+    if request.is_json:
+        dados = request.get_json()
+    else:
+        dados = request.form
+
+    nome = dados.get('nome')
+    email = dados.get('email')
+    senha = dados.get('senha')
+    cpf = dados.get('cpf')
+    if cpf:
+        cpf = "".join(filter(str.isdigit, cpf))
+        if cpf == "":
+            cpf = None
+    else:
+        cpf = None
+        
+    id_empresa = dados.get('id')
+    is_vendedor = True if (cpf and id_empresa) else False
+    
+    dia = dados.get('dia')
+    mes = dados.get('mes')
+    ano = dados.get('ano')
+
+    try:
+        data_string = f"{ano}-{mes}-{dia}"
+        data_formatada = datetime.strptime(data_string, "%Y-%m-%d").date()
+    except Exception:
+        return jsonify({"erro": "Data de nascimento inválida"}), 400
+    
+    # Verifica se já existe email
+    existente = cliente.query.filter_by(email=email).first() if hasattr(cliente, 'query') else db.session.query(cliente).filter_by(email=email).first()
+    if existente:
+        return jsonify({"erro": "Email já cadastrado"}), 400
+
+    try:
+        novo_cliente = cliente(
+            nome=nome,
+            email=email,
+            cpf=cpf,
+            nascimento=data_formatada,
+            is_vendedor=is_vendedor,
+            id_empresa=id_empresa
+        )
+        novo_cliente.definir(senha)
+        db.session.add(novo_cliente)
+        db.session.commit()
+        print(f"Usuário {nome} cadastrado com sucesso via API!")
+        return jsonify({"mensagem": "Cadastro realizado com sucesso!"}), 201
+    except Exception as e:
+        db.session.rollback()
+        print(f"Erro ao salvar no banco: {e}")
+        return jsonify({"erro": "Erro ao salvar no banco de dados"}), 500
+
+@app.route('/api/login', methods=['POST'])
+def login():
+    # Pode vir como JSON (fetch) ou FormData
+    if request.is_json:
+        dados = request.get_json()
+        email = dados.get('email')
+        senha = dados.get('senha')
+        cpf = dados.get('cpf')
+    else:
+        email = request.form.get('email')
+        senha = request.form.get('senha')
+        cpf = request.form.get('cpf')
+
+    if not email or not senha:
+        return jsonify({"erro": "Email e senha são obrigatórios"}), 400
+
+    # Busca o usuário pelo email
+    usuario = cliente.query.filter_by(email=email).first() if hasattr(cliente, 'query') else db.session.query(cliente).filter_by(email=email).first()
+    
+    if not usuario:
+        return jsonify({"erro": "Usuário não encontrado"}), 404
+
+    # Opcional: Se 'Vendedor' estiver marcado, verifica se o CPF confere, ou id_empresa
+    # (A interface de login do frontend envia CPF se for vendedor).
+    if cpf:
+        cpf_limpo = "".join(filter(str.isdigit, cpf))
+        if usuario.cpf != cpf_limpo:
+             return jsonify({"erro": "CPF/ID não corresponde a este usuário"}), 401
+
+    if not usuario.verificar(senha):
+        return jsonify({"erro": "Senha incorreta"}), 401
+
+    # Retorna sucesso e dados do usuário (em uma aplicação real seria um Token JWT ou Sessão)
+    nascimento_formatado = ""
+    if usuario.nascimento:
+        if isinstance(usuario.nascimento, str):
+            try:
+                partes = usuario.nascimento.split("-")
+                nascimento_formatado = f"{partes[2]}/{partes[1]}/{partes[0]}"
+            except:
+                nascimento_formatado = usuario.nascimento
+        else:
+            try:
+                nascimento_formatado = usuario.nascimento.strftime("%d/%m/%Y")
+            except:
+                nascimento_formatado = str(usuario.nascimento)
+                
+    return jsonify({
+        "mensagem": "Login efetuado com sucesso!",
+        "usuario": {
+            "id": usuario.id,
+            "nome": usuario.nome,
+            "email": usuario.email,
+            "is_vendedor": usuario.is_vendedor,
+            "nascimento": nascimento_formatado
+        }
+    }), 200
+
+@app.route('/api/usuario/<int:id_usuario>/terrenos/count', methods=['GET'])
+def count_user_terrenos(id_usuario):
+    # Conta quantos terrenos têm o id_usuario especificado
+    # Considerando que alguns BDs antigos não tenham essa coluna perfeitamente setada, filtra com try-except caso sqlite dê pau
+    try:
+        query = Terreno.query.filter_by(id_usuario=id_usuario) if hasattr(Terreno, 'query') else db.session.query(Terreno).filter_by(id_usuario=id_usuario)
+        count = query.count()
+        return jsonify({"count": count}), 200
+    except Exception as e:
+        return jsonify({"erro": str(e), "count": 0}), 500
+
 @app.route('/api/terrenos', methods=['POST'])
 def receber_terreno():
     # Usamos request.form porque a página agora envia FormData (texto + imagens)
@@ -157,6 +282,7 @@ def receber_terreno():
     testada = request.form.get('frontage')
     obs = request.form.get('observations')
     contato = request.form.get('contact')
+    id_usuario = request.form.get('id_usuario')
 
     # Imagens
     imagens = request.files.getlist('images')
@@ -173,6 +299,7 @@ def receber_terreno():
     # Salvar no banco
     try:
         novo_terreno = Terreno(
+            id_usuario=id_usuario,
             preco=preco,
             tipo=tipo,
             endereco=endereco,
@@ -240,7 +367,8 @@ def listar_terrenos():
             "observacoes": t.observacoes,
             "vendedor": t.vendedor,
             "contato": t.contato,
-            "imagem": imagem_url
+            "imagem": imagem_url,
+            "id_usuario": t.id_usuario
         })
     return jsonify(resultado), 200
 

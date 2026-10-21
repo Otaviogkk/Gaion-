@@ -74,7 +74,13 @@
 }
 
 body {
-  margin: 0;
-  padding: 0;
   font-family: "Kantumruy-pro", Arial, sans-serif;
+}
+:root {
+    --bg-main: #FFFFFF;
+    --bg-sec: #e9e1db;
+    --text-main: #310000;
+    --text-accent: #531D1A;
+    --card-bg: #fdfbf9;
+    --br-sec: #C0A49C; 
 }

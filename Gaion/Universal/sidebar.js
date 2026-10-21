@@ -3,6 +3,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const scriptTag = document.querySelector('script[src*="sidebar.js"]');
   const prefix = scriptTag ? scriptTag.getAttribute('data-prefix') || '../' : '../';
 
+  // Injetar o CSS da sidebar dinamicamente para não precisar colocar <link> em todo HTML
+  const cssLink = document.createElement("link");
+  cssLink.rel = "stylesheet";
+  cssLink.href = `${prefix}Universal/sidebar.css`;
+  document.head.appendChild(cssLink);
+  const usuarioLogadoStr = localStorage.getItem("usuarioLogado");
+  const usuarioLogado = usuarioLogadoStr ? JSON.parse(usuarioLogadoStr) : null;
+  const isVendedor = usuarioLogado && usuarioLogado.is_vendedor;
+  
+  const painelLink = isVendedor ? `<a href="${prefix}in/Painel/painel.html" class="bnt-min"> <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960"  fill="currentColor"><path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg><span>Painel</span></a>` : '';
+
   const sidebarHTML = `
   <aside class="sidebar">
     <header>
@@ -13,9 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     </header>
     <ul class="aside-cont">
       <li>
-        <a href="${prefix}in/painel/painel.html">
-          <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960"  fill="currentColor"><path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg>
-          <span>Painel</span>
+        <a href="${prefix}in/busca/busca.html">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 130 77"><path fill="currentColor" d="M0 39.5C0 35.91 1.86 33 4.154 33h111.692c2.294 0 4.154 2.91 4.154 6.5s-1.86 6.5-4.154 6.5H4.154C1.86 46 0 43.09 0 39.5M0 64.5C0 60.91 1.86 58 4.154 58h111.692c2.294 0 4.154 2.91 4.154 6.5s-1.86 6.5-4.154 6.5H4.154C1.86 71 0 68.09 0 64.5M0 11.5C0 7.91 1.86 5 4.154 5h111.692C118.14 5 120 7.91 120 11.5s-1.86 6.5-4.154 6.5H4.154C1.86 18 0 15.09 0 11.5"/><path fill="currentColor" d="M40 65c0 6.627-5.373 12-12 12s-12-5.373-12-12 5.373-12 12-12 12 5.373 12 12M77 40c0 6.627-5.373 12-12 12s-12-5.373-12-12 5.373-12 12-12 12 5.373 12 12M109 12c0 6.627-5.373 12-12 12s-12-5.373-12-12S90.373 0 97 0s12 5.373 12 12"/></svg>
+
+          <span>Flitor</span>
         </a>
       </li>
       <li>
@@ -39,16 +51,18 @@ document.addEventListener('DOMContentLoaded', () => {
     </ul>
     <ul class="aside-cont-bottom">
       <li>
-        <a href="#">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M234-276q51-39 114-61.5T480-360q69 0 132 22.5T726-276q35-41 54.5-93T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 59 19.5 111t54.5 93Zm246-164q-59 0-99.5-40.5T340-580q0-59 40.5-99.5T480-720q59 0 99.5 40.5T620-580q0 59-40.5 99.5T480-440Zm0 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q53 0 100-15.5t86-44.5q-39-29-86-44.5T480-280q-53 0-100 15.5T294-220q39 29 86 44.5T480-160Zm0-360q26 0 43-17t17-43q0-26-17-43t-43-17q-26 0-43 17t-17 43q0 26 17 43t43 17Zm0-60Zm0 360Z"/></svg>
+        <a href="#" id="user-btn">
+          <svg viewBox="0 0 28 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 0C21.732 0 28 6.24884 28 13.957L27.9951 14.3164C27.8035 21.8305 21.6112 27 14 27C6.3888 27 0.196501 21.8305 0.00488281 14.3164L0 13.957C0 6.24884 6.26801 0 14 0ZM14 2C7.36677 2 2 7.35921 2 13.957C2.00002 16.5285 2.83216 18.8095 4.26562 20.6221C5.37688 19.8792 6.67799 19.4747 8.01953 19.4746H19.1289C20.5697 19.4746 22.2901 19.9427 23.5947 20.7939C25.1135 18.9547 26 16.6106 26 13.957C26 7.35921 20.6332 2 14 2ZM14.0547 6C15.6606 6 17.2014 6.6094 18.3369 7.69336C19.4722 8.77728 20.1104 10.2475 20.1104 11.7803C20.1103 13.3131 19.4723 14.7833 18.3369 15.8672C17.2014 16.9511 15.6606 17.5596 14.0547 17.5596C12.4489 17.5595 10.9089 16.9511 9.77344 15.8672C8.63797 14.7833 8.00008 13.3131 8 11.7803C8 10.2474 8.63805 8.7773 9.77344 7.69336C10.9089 6.60947 12.4489 6.00008 14.0547 6Z" fill="currentColor"/></svg>
           <span>Usuario</span>
         </a>
-      </li>
-      <li>
-        <a href="${prefix}Conta/index.html">
-          <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960" fill="currentColor"  ><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg>
-          <span>Sair</span>
-        </a>
+        <div class="min-cont" id="min-cont">
+          <div class="min-aside-cont">
+                  <a href="${prefix}in/Perfil/perfil.html" class="bnt-min"><svg viewBox="0 0 28 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 0C21.732 0 28 6.24884 28 13.957L27.9951 14.3164C27.8035 21.8305 21.6112 27 14 27C6.3888 27 0.196501 21.8305 0.00488281 14.3164L0 13.957C0 6.24884 6.26801 0 14 0ZM14 2C7.36677 2 2 7.35921 2 13.957C2.00002 16.5285 2.83216 18.8095 4.26562 20.6221C5.37688 19.8792 6.67799 19.4747 8.01953 19.4746H19.1289C20.5697 19.4746 22.2901 19.9427 23.5947 20.7939C25.1135 18.9547 26 16.6106 26 13.957C26 7.35921 20.6332 2 14 2ZM14.0547 6C15.6606 6 17.2014 6.6094 18.3369 7.69336C19.4722 8.77728 20.1104 10.2475 20.1104 11.7803C20.1103 13.3131 19.4723 14.7833 18.3369 15.8672C17.2014 16.9511 15.6606 17.5596 14.0547 17.5596C12.4489 17.5595 10.9089 16.9511 9.77344 15.8672C8.63797 14.7833 8.00008 13.3131 8 11.7803C8 10.2474 8.63805 8.7773 9.77344 7.69336C10.9089 6.60947 12.4489 6.00008 14.0547 6Z" fill="currentColor"/></svg><span>Perfil</span></a>
+                  ${painelLink}
+                  <a href="${prefix}Conta/index.html" class="bnt-min" onclick="localStorage.removeItem('usuarioLogado');"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960" fill="currentColor"  ><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg><span>Sair</span></a>
+
+          </div>    
+        </div>
       </li>
     </ul>
   </aside>
@@ -56,30 +70,64 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.body.insertAdjacentHTML('afterbegin', sidebarHTML);
 
+  const userBtn = document.getElementById("user-btn");
+  const minCont = document.getElementById("min-cont");
+
+  if (userBtn && minCont) {
+    userBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      minCont.classList.toggle("active");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!userBtn.contains(e.target) && !minCont.contains(e.target)) {
+        const wasActive = minCont.classList.contains("active");
+        minCont.classList.remove("active");
+        if (wasActive && desktopQuery.matches && !sidebar.contains(e.target)) {
+          sidebar.classList.remove("collapsed");
+        }
+      }
+    });
+  }
+
   const sidebar = document.querySelector(".sidebar");
   const desktopQuery = window.matchMedia("(min-width: 1025px)");
-  function open(e) {
+let openTimeout;
+let closeTimeout;
+
+function open(e) {
+  clearTimeout(closeTimeout);
+
+  openTimeout = setTimeout(() => {
     if (!sidebar.contains(e.relatedTarget)) {
       sidebar.classList.add("collapsed");
     }
-  }
+  }, 300); // Delay de 300 ms
+}
 
-  function close(e) {
-    if (!sidebar.contains(e.relatedTarget)) {
+function close(e) {
+  clearTimeout(openTimeout);
+
+  closeTimeout = setTimeout(() => {
+    if (!sidebar.contains(e.relatedTarget) && !(minCont && minCont.classList.contains("active"))) {
       sidebar.classList.remove("collapsed");
     }
-  }
+  }, 300); // Delay de 300 ms
+}
 
-  function updateSidebarBehavior() {
-    if (desktopQuery.matches) {
-      sidebar.addEventListener("mouseenter", open);
-      sidebar.addEventListener("mouseleave", close);
-    } else {
-      sidebar.classList.remove("collapsed");
-      sidebar.removeEventListener("mouseenter", open);
-      sidebar.removeEventListener("mouseleave", close);
-    }
+function updateSidebarBehavior() {
+  if (desktopQuery.matches) {
+    sidebar.addEventListener("mouseenter", open);
+    sidebar.addEventListener("mouseleave", close);
+  } else {
+    sidebar.classList.remove("collapsed");
+    sidebar.removeEventListener("mouseenter", open);
+    sidebar.removeEventListener("mouseleave", close);
+
+    clearTimeout(openTimeout);
+    clearTimeout(closeTimeout);
   }
+}
 
   desktopQuery.addEventListener("change", updateSidebarBehavior);
   updateSidebarBehavior();

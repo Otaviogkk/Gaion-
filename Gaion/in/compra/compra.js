@@ -28,7 +28,13 @@ if (id) {
     })
     .then(p => {
       setTextContent("area", p.area || "-");
-      setTextContent("preco", p.preco || "-");
+      
+      let precoTexto = p.preco || "-";
+      if (precoTexto !== "-" && !precoTexto.toString().includes("R$")) {
+          precoTexto = `R$ ${precoTexto}`;
+      }
+      setTextContent("preco", precoTexto);
+      
       setSrc("imagem-grande", p.imagem);
       setTextContent("comprimento", p.comprimento || "-");
       setTextContent("largura", p.largura || "-");
@@ -64,16 +70,8 @@ window.comprar = function () {
   );
 
   if (resposta) {
-    const contato = document.getElementById("contato")?.textContent || "558994124419";
-    // Limpar o telefone para apenas numeros
-    let telefone = contato.replace(/\D/g, "");
-    if (!telefone) telefone = "558994124419";
-    // Adicionar código do país se não tiver
-    if (telefone.length <= 11) {
-        telefone = "55" + telefone;
-    }
-    
-    const mensagem = "Olá! Fiquei interessado neste terreno.";
+    const telefone = "558994124419";
+    const mensagem = "Olá! Fiquei interessado neste produto.";
 
     window.location.href =
       "https://wa.me/" + telefone + "?text=" + encodeURIComponent(mensagem);

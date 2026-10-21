@@ -141,7 +141,7 @@ body{
   flex-grow: 1;
 }
 
-.pusca {
+.busca {
   display: flex;
   position: relative;
   flex-grow: 1;
@@ -151,8 +151,8 @@ body{
   box-sizing: border-box;
 }
 
-/* Estilo para o input dentro de .pusca */
-.pusca input {
+/* Estilo para o input dentro de .busca */
+.busca input {
   width: 100%;
   padding: 5px 40px 5px 16px; /* espaço para o ícone */
   border-radius: 7px;

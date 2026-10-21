@@ -24,3 +24,43 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 });
+
+window.login = async function(event) {
+  if (event) event.preventDefault();
+  
+  const email = document.getElementById('email').value;
+  const senha = document.getElementById('senha').value;
+  const isVendedor = document.getElementById('caixinha').checked;
+  const cpf = isVendedor ? document.getElementById('cpf').value : null;
+
+  if (!email || !senha) {
+    alert("Por favor, preencha o e-mail e a senha.");
+    return false;
+  }
+
+  try {
+    const response = await fetch('http://localhost:5000/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, senha, cpf })
+    });
+    
+    const data = await response.json();
+
+    if (response.ok) {
+      alert(data.mensagem); // Pode ser trocado por um aviso mais bonito (ex: toast) futuramente
+      if (data.token) {
+        localStorage.setItem("gaion_token", data.token);
+      }
+      localStorage.setItem("usuarioLogado", JSON.stringify(data.usuario));
+      window.location.href = "../../in/iniciar.html";
+    } else {
+      alert("Erro: " + data.erro);
+    }
+  } catch (error) {
+    console.error("Erro ao tentar logar:", error);
+    alert("Erro ao tentar conectar com o servidor. Verifique se a API está rodando.");
+  }
+  
+  return false;
+};

@@ -2,22 +2,35 @@ document.addEventListener("DOMContentLoaded", () => {
   fetch('http://127.0.0.1:5000/api/terrenos')
     .then(response => response.json())
     .then(data => {
-      const produtos = data.map(t => ({
-        id: t.id,
-        url: t.imagem,
-        link: "compra/compra.html",
-        area: t.area ? `${t.area} m²` : "—",
-        local: t.bairro || t.endereco || "—",
-        preco: t.preco || "—",
-        frente: t.largura || "—",
-        profundidade: t.comprimento || "—",
-        tipo: t.tipo || "—"
-      }));
+      const produtos = data.map(t => {
+        let p = t.preco || "—";
+        if (p !== "—" && !p.toString().includes("R$")) {
+          p = `R$ ${p}`;
+        }
+        return {
+          id: t.id,
+          url: t.imagem,
+          link: "compra/compra.html",
+          area: t.area ? `${t.area} m²` : "—",
+          local: t.bairro || t.endereco || "—",
+          preco: p,
+          Largura: t.largura || "—",
+          Comprimento: t.comprimento || "—",
+          tipo: t.tipo || "—",
+          cidade: t.cidade || "—",
+          topografia: t.topografia || "—",
+          vendedor: t.vendedor || "—",
+          contato: t.contato || "—"
+        };
+      });
 
-      if(produtos.length === 0) return;
+
+      if (produtos.length === 0) return;
+
+      initTicker(produtos);
 
       initBanner(produtos.slice(0, 3));
-      
+
       const carrosel1 = produtos.slice(0, 6);
       const carrosel2 = produtos.length > 6 ? produtos.slice(6, 12) : produtos;
       const carrosel3 = produtos.length > 12 ? produtos.slice(12, 18) : produtos;
@@ -35,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function initBanner(imagensProduto) {
   const banner = document.querySelector(".banner");
   if (!banner) return;
-  
+
   const dotsContainer = document.createElement("div");
   dotsContainer.classList.add("bolhinas");
   banner.appendChild(dotsContainer);
@@ -51,9 +64,9 @@ function initBanner(imagensProduto) {
 
     slide.dataset.produtoId = img.id;
     if (img.area || img.local || img.preco) {
-        const info = document.createElement("div");
-        info.classList.add("info");
-        info.innerHTML = `
+      const info = document.createElement("div");
+      info.classList.add("info");
+      info.innerHTML = `
           <div class="linha">
             <svg width="32" height="19" viewBox="0 0 32 19" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M0.10907 8.28143L16.1091 17.7814L31.1091 8.28143L16.1091 0.281433L0.10907 8.28143Z" fill="#FFF0F0"/>
@@ -78,13 +91,13 @@ function initBanner(imagensProduto) {
             </svg>
             ${img.local || '—'}
           </div>
-          <div class="preco">R$ ${img.preco || '—'}</div>
+          <div class="preco">${img.preco}</div>
         `;
-        slide.appendChild(info);
+      slide.appendChild(info);
     }
 
     slide.addEventListener("click", function () {
-      const url = new URL("compra/compra.html", window.location.href);
+      const url = new URL(img.link, window.location.href);
       url.searchParams.set("id", this.dataset.produtoId);
       window.location.href = url.toString();
     });
@@ -166,7 +179,7 @@ function criarCarrossel(trackSelector, produtos, idBtnAvancar, idBtnVoltar, visi
 
   track.innerHTML = '';
 
-  extended.forEach((p, index)=> {
+  extended.forEach((p, index) => {
     const item = document.createElement("div");
     item.classList.add("item");
     const produtoId = p.id !== undefined ? p.id : index;
@@ -177,7 +190,7 @@ function criarCarrossel(trackSelector, produtos, idBtnAvancar, idBtnVoltar, visi
     img.alt = "Imóvel";
     img.loading = "lazy";
     item.appendChild(img);
-    
+
     if (p.area || p.local || p.preco) {
       const info = document.createElement("div");
       info.classList.add("info");
@@ -206,19 +219,19 @@ function criarCarrossel(trackSelector, produtos, idBtnAvancar, idBtnVoltar, visi
           </svg>
           ${p.local || '—'}
         </div>
-        <div class="preco">R$ ${p.preco || '—'}</div>
+        <div class="preco">${p.preco}</div>
       `;
       item.appendChild(info);
     }
     item.addEventListener("click", function () {
       const id = this.dataset.produtoId;
-      const url = new URL("compra/compra.html", window.location.href);
+      const url = new URL(p.link, window.location.href);
       url.searchParams.set("id", id);
       window.location.href = url.toString();
     });
     track.appendChild(item);
   });
-  
+
   function getStep() {
     const item = track.querySelector(".item");
     if (!item) return 0;
@@ -260,9 +273,9 @@ function criarCarrossel(trackSelector, produtos, idBtnAvancar, idBtnVoltar, visi
 
     if (Math.abs(delta) > step / 4) {
       if (delta > 0) {
-        page++; 
+        page++;
       } else {
-        page--; 
+        page--;
       }
     }
 
@@ -284,7 +297,7 @@ function criarCarrossel(trackSelector, produtos, idBtnAvancar, idBtnVoltar, visi
       const maxPage = produtos.length + visiveis - 1;
       if (page > maxPage) page = maxPage;
       if (page < visiveis) page = visiveis;
-      update(false); 
+      update(false);
     }, 150);
   });
 
@@ -328,19 +341,27 @@ function initGaleria(Galeria) {
     itema.innerHTML = `
         <div class="card-image">
             <img src="${item.url}" alt="Terreno" loading="lazy">
-            <span class="price-badge">R$ ${item.preco}</span>
+            <span class="price-badge">${item.preco}</span>
         </div>
         <div class="card-body">
-            <span class="terrain-type">${item.tipo}</span>
-            <div class="location">📍 ${item.local}</div>
+            <div class="card-ticker-wrap">
+                <div class="card-ticker">
+                    Tipo: ${item.tipo} &nbsp;|&nbsp; Local: ${item.local} &nbsp;|&nbsp; Preço: ${item.preco} &nbsp;|&nbsp; Área: ${item.area} &nbsp;|&nbsp; Largura: ${item.Largura} &nbsp;|&nbsp; Comprimento ${item.Comprimento} &nbsp;|&nbsp; Topografia: ${item.topografia} &nbsp;|&nbsp; Vendedor: ${item.vendedor}
+                </div>
+            </div>
+            <div class="localização">  
+              <span class="terrain-type">${item.tipo}</span>
+              <div class="location"> ${item.cidade}</div>
+              <div class="location"> ${item.local}</div>
+            </div>  
             <div class="dimensions-grid">
                 <div class="dim-item">
-                    <div class="dim-label">Frente</div>
-                    <div class="dim-value">${item.frente}<span class="dim-unit">m</span></div>
+                    <div class="dim-label">Largura</div>
+                    <div class="dim-value">${item.Largura}<span class="dim-unit"> m</span></div>
                 </div>
                 <div class="dim-item">
-                    <div class="dim-label">Profund.</div>
-                    <div class="dim-value">${item.profundidade}<span class="dim-unit">m</span></div>
+                    <div class="dim-label">Comprimento</div>
+                    <div class="dim-value">${item.Comprimento}<span class="dim-unit"> m</span></div>
                 </div>
                 <div class="dim-item">
                     <div class="dim-label">Área</div>
@@ -353,11 +374,39 @@ function initGaleria(Galeria) {
 
     itema.addEventListener("click", function () {
       const id = this.dataset.produtoId;
-      const url = new URL("compra/compra.html", window.location.href);
+      const url = new URL(item.link, window.location.href);
       url.searchParams.set("id", id);
       window.location.href = url.toString();
     });
 
     tota.appendChild(itema);
+  });
+}
+
+// ============ TICKER DE PRODUTOS ============
+function initTicker(produtos) {
+  const ticker = document.querySelector(".ticker");
+  if (!ticker) return;
+
+  ticker.innerHTML = "";
+  // Pegamos os 10 primeiros produtos para não ficar longo demais ou todos se forem poucos
+  const destaques = produtos.slice(0, 15);
+  
+  destaques.forEach(p => {
+    const item = document.createElement("div");
+    item.classList.add("ticker-item");
+    item.dataset.produtoId = p.id;
+    
+    // Formatação do texto do ticker
+    item.innerHTML = `<span class="destaque-label">Destaque:</span> <span class="ticker-link"> Terreno ${p.tipo} em ${p.cidade} no ${p.local}  | Área: ${p.area} | Valor: ${p.preco}</span>`;
+    
+    // Evento de clique para redirecionar para a página do terreno
+    item.addEventListener("click", function () {
+      const url = new URL(p.link, window.location.href);
+      url.searchParams.set("id", p.id);
+      window.location.href = url.toString();
+    });
+
+    ticker.appendChild(item);
   });
 }
