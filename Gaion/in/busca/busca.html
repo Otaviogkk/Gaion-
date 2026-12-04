@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busca Avançada | Gaion</title>
+  <link rel="stylesheet" href="../../Universal/global.css">
+  <link rel="stylesheet" href="busca.css">
+</head>
+<body>
+  <main>
+    <div class="container">
+      <!-- Barra Superior de Busca e Ordenação -->
+      <header class="bus">
+        <form action="busca.html" class="busca" method="get">
+          <input type="text" name="busca" id="pequisa" placeholder="Buscar por cidade, bairro, tipo ou característica..." autocomplete="off">
+          <button type="submit" class="incone" aria-label="Buscar terrenos">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 13 L9.30405 9.30405 M9.30405 9.30405C9.68324 8.92486 9.98403 8.47469 10.1893 7.97925C10.3945 7.48382 10.5001 6.95281 10.5001 6.41655C10.5001 5.88029 10.3945 5.34928 10.1893 4.85385C9.98403 4.35841 9.68324 3.90824 9.30405 3.52905C8.92486 3.14986 8.47469 2.84907 7.97925 2.64385C7.48382 2.43863 6.95281 2.33301 6.41655 2.33301C5.88029 2.33301 5.34928 2.43863 4.85385 2.64385C4.35841 2.84907 3.90824 3.14986 3.52905 3.52905C2.76324 4.29486 2.33301 5.33353 2.33301 6.41655C2.33301 7.49957 2.76324 8.53824 3.52905 9.30405C4.29486 10.0699 5.33353 10.5001 6.41655 10.5001C7.49957 10.5001 8.53824 10.0699 9.30405 9.30405Z" stroke="#A0776F" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="top-controls">
+          <button type="button" class="flito" id="btn-filtro" aria-label="Abrir ou fechar filtros" aria-expanded="false" aria-controls="filter-sidebar">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 130 77"><path fill="currentColor" d="M0 39.5C0 35.91 1.86 33 4.154 33h111.692c2.294 0 4.154 2.91 4.154 6.5s-1.86 6.5-4.154 6.5H4.154C1.86 46 0 43.09 0 39.5M0 64.5C0 60.91 1.86 58 4.154 58h111.692c2.294 0 4.154 2.91 4.154 6.5s-1.86 6.5-4.154 6.5H4.154C1.86 71 0 68.09 0 64.5M0 11.5C0 7.91 1.86 5 4.154 5h111.692C118.14 5 120 7.91 120 11.5s-1.86 6.5-4.154 6.5H4.154C1.86 18 0 15.09 0 11.5"/><path fill="currentColor" d="M40 65c0 6.627-5.373 12-12 12s-12-5.373-12-12 5.373-12 12-12 12 5.373 12 12M77 40c0 6.627-5.373 12-12 12s-12-5.373-12-12 5.373-12 12-12 12 5.373 12 12M109 12c0 6.627-5.373 12-12 12s-12-5.373-12-12S90.373 0 97 0s12 5.373 12 12"/></svg>
+            <span class="flito-label">Filtros</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Painel Superior de Filtros (fechado por padrão) -->
+      <aside class="filter-sidebar" id="filter-sidebar" aria-label="Filtros de busca">
+        <div class="sidebar-header">
+          <h3>Filtros</h3>
+          <div class="sidebar-header-actions">
+            <button type="button" id="btn-limpar-filtros" class="btn-limpar">Limpar tudo</button>
+            <button type="button" id="btn-fechar-filtro" class="btn-fechar-mobile" aria-label="Fechar filtros">&times;</button>
+          </div>
+        </div>
+
+        <div class="sidebar-scroll">
+          <!-- Ordenação dentro dos filtros -->
+          <div class="filter-group">
+            <h4 class="filter-title">Ordenar por</h4>
+            <select id="ordenar-por" class="sort-select" aria-label="Ordenar terrenos">
+              <option value="recentes">Mais recentes</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+              <option value="maior-area">Maior área (m²)</option>
+              <option value="menor-area">Menor área (m²)</option>
+            </select>
+          </div>
+          <!-- Faixa de Preço com Slider Interativo -->
+          <div class="filter-group">
+            <h4 class="filter-title">Faixa de Preço (R$)</h4>
+            <div class="range-values">
+              <span id="preco-display-min">R$ 0</span>
+              <span id="preco-display-max">Sem limite</span>
+            </div>
+            <div class="dual-slider">
+              <div class="slider-track" id="preco-track"></div>
+              <input type="range" id="preco-slider-min" min="0" max="2000000" step="10000" value="0" aria-label="Preço mínimo">
+              <input type="range" id="preco-slider-max" min="0" max="2000000" step="10000" value="2000000" aria-label="Preço máximo">
+            </div>
+            <div class="range-inputs">
+              <input type="number" id="preco-min" placeholder="Mínimo" min="0" step="5000">
+              <input type="number" id="preco-max" placeholder="Máximo" min="0" step="5000">
+            </div>
+          </div>
+
+          <!-- Metragem / Área (m²) com Slider Interativo -->
+          <div class="filter-group">
+            <h4 class="filter-title">Área do Terreno (m²)</h4>
+            <div class="range-values">
+              <span id="area-display-min">0 m²</span>
+              <span id="area-display-max">Sem limite</span>
+            </div>
+            <div class="dual-slider">
+              <div class="slider-track" id="area-track"></div>
+              <input type="range" id="area-slider-min" min="0" max="10000" step="50" value="0" aria-label="Área mínima">
+              <input type="range" id="area-slider-max" min="0" max="10000" step="50" value="10000" aria-label="Área máxima">
+            </div>
+            <div class="range-inputs">
+              <input type="number" id="area-min" placeholder="Mín (m²)" min="0" step="10">
+              <input type="number" id="area-max" placeholder="Máx (m²)" min="0" step="10">
+            </div>
+          </div>
+
+          <!-- Infraestrutura -->
+          <div class="filter-group" id="infra-filter-group">
+            <h4 class="filter-title">Infraestrutura</h4>
+            <label class="filter-item">
+              <input type="checkbox" value="Água Encanada" data-key="infraestrutura" class="filter-checkbox">
+              <span>Água Encanada</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" value="Rede Elétrica" data-key="infraestrutura" class="filter-checkbox">
+              <span>Rede Elétrica</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" value="Asfalto / Pavimentação" data-key="infraestrutura" class="filter-checkbox">
+              <span>Asfalto / Pavimentação</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" value="Rede de Esgoto" data-key="infraestrutura" class="filter-checkbox">
+              <span>Rede de Esgoto</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" value="Iluminação Pública" data-key="infraestrutura" class="filter-checkbox">
+              <span>Iluminação Pública</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" value="Murado / Cercado" data-key="infraestrutura" class="filter-checkbox">
+              <span>Murado / Cercado</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" value="Condomínio Fechado" data-key="infraestrutura" class="filter-checkbox">
+              <span>Condomínio Fechado</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" value="Escritura e Registro" data-key="infraestrutura" class="filter-checkbox">
+              <span>Escritura e Registro</span>
+            </label>
+          </div>
+
+          <!-- Filtros dinâmicos (Tipo, Cidade, Bairro, Topografia) -->
+          <div id="dynamic-filters"></div>
+        </div>
+      </aside>
+
+      <!-- Resumo de Resultados e Chips de Filtros Ativos -->
+      <div class="results-meta">
+        <span id="results-count" class="results-count">Carregando terrenos...</span>
+        <div id="active-filters-chips" class="active-filters-chips"></div>
+      </div>
+
+      <!-- Grade de Resultados -->
+      <div class="busca-layout">
+        <section class="results-section">
+          <div class="total" id="terrenos-grid"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon">🔍</div>
+            <h3>Nenhum terreno encontrado</h3>
+            <p>Não encontramos lotes com os filtros atuais. Que tal ajustar a faixa de preço, metragem ou limpar os filtros?</p>
+            <button type="button" id="btn-reset-empty" class="btn-reset-empty">Limpar filtros</button>
+          </div>
+
+          <nav class="pagination" id="pagination" aria-label="Paginação de terrenos"></nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="busca.js"></script>
+  <script src="../../Universal/sidebar.js" data-prefix="../../"></script>
+</body>
+</html>
