@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel</title>
-  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch&display=swap" rel="stylesheet">
+  <title>Painel do Vendedor | Gaion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
   <link rel="stylesheet" href="../../Universal/global.css">
   <link rel="stylesheet" href="../../Universal/sidebar.css">
@@ -14,82 +14,492 @@
 </head>
 <body>
 
-    <div class="content">
+  <!-- Toast de Notificações -->
+  <div id="toastPainel" class="toast-painel" role="alert" aria-live="polite">
+    <span class="material-symbols-outlined toast-icone" id="toastIcone">check_circle</span>
+    <span id="toastMensagem">Operação realizada com sucesso!</span>
+  </div>
+
+  <div class="content">
     <footer class="barra">
-      <form class="busca">
-        <input type="text" id="pequisa">
-        <div class="incone"><svg width="30" height="30" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M13 13 L9.30405 9.30405 M9.30405 9.30405C9.68324 8.92486 9.98403 8.47469 10.1893 7.97925C10.3945 7.48382 10.5001 6.95281 10.5001 6.41655C10.5001 5.88029 10.3945 5.34928 10.1893 4.85385C9.98403 4.35841 9.68324 3.90824 9.30405 3.52905C8.92486 3.14986 8.47469 2.84907 7.97925 2.64385C7.48382 2.43863 6.95281 2.33301 6.41655 2.33301C5.88029 2.33301 5.34928 2.43863 4.85385 2.64385C4.35841 2.84907 3.90824 3.14986 3.52905 3.52905C2.76324 4.29486 2.33301 5.33353 2.33301 6.41655C2.33301 7.49957 2.76324 8.53824 3.52905 9.30405C4.29486 10.0699 5.33353 10.5001 6.41655 10.5001C7.49957 10.5001 8.53824 10.0699 9.30405 9.30405Z" stroke="#A0776F" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <form class="busca" onsubmit="event.preventDefault();">
+        <input type="text" id="pequisa" placeholder="Buscar no painel...">
+        <div class="incone">
+          <svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 13 L9.30405 9.30405 M9.30405 9.30405C9.68324 8.92486 9.98403 8.47469 10.1893 7.97925C10.3945 7.48382 10.5001 6.95281 10.5001 6.41655C10.5001 5.88029 10.3945 5.34928 10.1893 4.85385C9.98403 4.35841 9.68324 3.90824 9.30405 3.52905C8.92486 3.14986 8.47469 2.84907 7.97925 2.64385C7.48382 2.43863 6.95281 2.33301 6.41655 2.33301C5.88029 2.33301 5.34928 2.43863 4.85385 2.64385C4.35841 2.84907 3.90824 3.14986 3.52905 3.52905C2.76324 4.29486 2.33301 5.33353 2.33301 6.41655C2.33301 7.49957 2.76324 8.53824 3.52905 9.30405C4.29486 10.0699 5.33353 10.5001 6.41655 10.5001C7.49957 10.5001 8.53824 10.0699 9.30405 9.30405Z" stroke="#A0776F" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </div>
       </form>
       <div class="text-content">
-        <div class="text"><span>Como funciona</span></div>
-        <div class="text"><span>Para Vendedores</span></div>
-        <div class="text"><span>Para Compadores</span></div>
+        <a href="../../texto/pagina_de_informacao.html" class="text" style="text-decoration: none; color: inherit;"><span>Como funciona</span></a>
+        <a href="painel.html" class="text active" style="text-decoration: none; color: inherit;"><span>Para Vendedores</span></a>
+        <a href="../../in/iniciar.html" class="text" style="text-decoration: none; color: inherit;"><span>Para Compradores</span></a>
       </div>
-      </footer>
-<main>
-  <div class="centro">
-<div class="painel">
-  <h1 style="margin-bottom: 10px;">Painel</h1>
-  <div style="display: flex; justify-content: space-between; align-items: stretch; gap: 15px;">
-    <div class="dropdown" id="dropdown" style="flex: 1;">
-      <button id="btn" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false" style="height: 100%; width: 100%; min-width: unset;">
-        Hoje
-      </button>
-      <ul class="dropdown-menu" role="menu">
-        <li><button type="button" class="dropdown-item">Total</button></li>
-        <li><button type="button" class="dropdown-item">Mês passado</button></li>
-        <li><button type="button" class="dropdown-item">Semana passada</button></li>
-        <li><button type="button" class="dropdown-item">Ontem</button></li>
-        <li><button type="button" class="dropdown-item">Hoje</button></li>
-      </ul>
-    </div>
-    <a href="../../Terrenos.html" class="btn-terrenos" style="margin: 0; display: flex; align-items: center;">Acessar Terrenos</a>
+    </footer>
+
+    <main>
+      <div class="centro">
+        <div class="painel">
+          
+          <!-- Cabeçalho do Painel com Navegação de Abas -->
+          <div class="painel-header">
+            <div>
+              <h1 class="painel-titulo">Painel do Vendedor</h1>
+              <p class="painel-subtitulo">Gerencie seus anúncios, acompanhe estatísticas e publique novos lotes com fotos em alta definição.</p>
+            </div>
+            
+            <div class="painel-acoes-topo">
+              <button type="button" class="btn-novo-terreno" id="btnIrCadastro">
+                <span class="material-symbols-outlined">add_circle</span>
+                Cadastrar Terreno
+              </button>
+            </div>
+          </div>
+
+          <!-- Barra de Abas Modernas -->
+          <nav class="painel-tabs-nav" aria-label="Abas do Painel">
+            <button class="tab-btn active" data-tab="tab-metricas" id="tabBtnMetricas">
+              <span class="material-symbols-outlined">insights</span>
+              <span>Visão Geral & Métricas</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-cadastro" id="tabBtnCadastro">
+              <span class="material-symbols-outlined">add_business</span>
+              <span>Cadastrar Novo Terreno</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-meus-anuncios" id="tabBtnAnuncios">
+              <span class="material-symbols-outlined">maps_home_work</span>
+              <span>Meus Terrenos (<span id="totalMeusAnunciosBadge">0</span>)</span>
+            </button>
+          </nav>
+
+          <!-- ============================================================== -->
+          <!-- ABA 1: VISÃO GERAL & MÉTRICAS                                  -->
+          <!-- ============================================================== -->
+          <section id="tab-metricas" class="tab-content active" aria-labelledby="tabBtnMetricas">
+            <div class="metricas-controles">
+              <div class="dropdown" id="dropdown">
+                <button id="btn" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                  Hoje
+                </button>
+                <ul class="dropdown-menu" role="menu">
+                  <li><button type="button" class="dropdown-item">Total</button></li>
+                  <li><button type="button" class="dropdown-item">Mês passado</button></li>
+                  <li><button type="button" class="dropdown-item">Semana passada</button></li>
+                  <li><button type="button" class="dropdown-item">Ontem</button></li>
+                  <li><button type="button" class="dropdown-item">Hoje</button></li>
+                </ul>
+              </div>
+              <a href="../../Terrenos.html" class="btn-terrenos">Acessar Formulário Externo</a>
+            </div>
+
+            <div class="cards-metricas-grid">
+              <div class="cards" id="valor-liquido">
+                <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" viewBox="0 0 24 24">
+                  <g><rect fill="none" height="24" width="24"/></g>
+                  <g><g><rect height="11" width="3.5" x="3.5" y="7"/><rect height="11" width="3.5" x="10.2" y="7"/><rect height="4" width="20" x="2" y="16"/><rect height="11" width="3.5" x="17" y="7"/><polygon points="12,1 2,6 2,8 22,8 22,6"/></g></g>
+                </svg>
+                <div class="cards-text">
+                  <span>Valor líquido</span>
+                  <span id="valor">R$ 0,00</span>
+                </div>
+              </div>
+
+              <div class="cards" id="terrenos-vendidos">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_89_27)">
+                    <path d="M7.98892 3.60942C7.79212 3.61098 7.60419 3.65461 7.46508 3.73102L0.221077 7.70638C0.150834 7.74491 0.095113 7.79065 0.057096 7.841C0.0190791 7.89135 -0.000488281 7.94532 -0.000488281 7.99982C-0.000488281 8.05432 0.0190791 8.10828 0.057096 8.15863C0.095113 8.20898 0.150834 8.25473 0.221077 8.29326L7.46508 12.2686C7.53528 12.3072 7.61864 12.3377 7.71039 12.3586C7.80214 12.3795 7.90048 12.3902 7.9998 12.3902C8.09911 12.3902 8.19745 12.3795 8.2892 12.3586C8.38095 12.3377 8.46431 12.3072 8.53452 12.2686L15.7785 8.29326C15.8488 8.25473 15.9045 8.20898 15.9425 8.15863C15.9805 8.10828 16.0001 8.05432 16.0001 7.99982C16.0001 7.94532 15.9805 7.89135 15.9425 7.841C15.9045 7.79065 15.8488 7.74491 15.7785 7.70638L8.53452 3.73102C8.46302 3.69175 8.3779 3.66075 8.28418 3.63987C8.19046 3.61898 8.09006 3.60862 7.98892 3.60942ZM7.9998 4.61102L9.39388 5.37614C9.19485 5.45216 9.00197 5.54336 8.81692 5.64894C8.3646 5.90654 7.94364 6.25278 7.69788 6.7107C6.72236 6.5571 5.72572 6.46462 4.743 6.39822L7.9998 4.61102ZM10.4473 5.95422L14.1752 7.99982L12.9529 8.67038C11.7028 7.73278 10.1801 7.19198 8.56236 6.86398C8.72524 6.67598 8.95452 6.49118 9.2126 6.34414C9.6014 6.12286 10.0505 5.98782 10.3267 5.9755C10.3677 5.97464 10.4084 5.96746 10.4473 5.95422ZM3.44044 7.11326C3.46693 7.12018 3.49405 7.12436 3.5214 7.12574C6.62956 7.29694 9.92956 7.60222 12.1732 9.09822L11.6398 9.39102C10.4251 8.60718 9.03148 8.03838 7.29916 8.1283C6.2662 8.1819 5.11196 8.4715 3.80476 9.08638L1.82476 7.99982L3.44044 7.11326ZM7.80172 8.88606C8.96492 8.90814 9.9262 9.2915 10.8353 9.83262L7.9998 11.3886L4.68412 9.56894C5.88828 9.0659 6.90492 8.8691 7.80172 8.88606Z" fill="#531D1A"/>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_89_27">
+                      <rect width="16" height="16" fill="white"/>
+                    </clipPath>
+                  </defs>
+                </svg>
+                <div class="cards-text">
+                  <span>Lotes vendidos:</span> 
+                  <span id="vendidos">0</span>
+                </div>
+              </div>
+
+              <div class="cards" id="terrenos-vistos">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                  <path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/>
+                </svg>
+                <div class="cards-text">
+                  <span>Visualizações dos terrenos:</span> 
+                  <span id="visto">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grafico-container">
+              <canvas id="graficoValorLiquido" height="100"></canvas>
+            </div>
+          </section>
+
+          <!-- ============================================================== -->
+          <!-- ABA 2: FORMULÁRIO DE CADASTRO DE TERRENOS (Semana 3 - Otávio)   -->
+          <!-- ============================================================== -->
+          <section id="tab-cadastro" class="tab-content" aria-labelledby="tabBtnCadastro">
+            <div class="cadastro-terreno-container">
+              
+              <div class="cadastro-cabecalho">
+                <div class="cadastro-icone-destaque">
+                  <span class="material-symbols-outlined">add_photo_alternate</span>
+                </div>
+                <div>
+                  <h2>Publicar Novo Terreno</h2>
+                  <p>Adicione fotos com alta qualidade, detalhes técnicos e infraestrutura para atrair compradores qualificados.</p>
+                </div>
+              </div>
+
+              <form id="formCadastroTerreno" novalidate>
+                
+                <!-- 1. UPLOAD E DRAG-AND-DROP DE FOTOS -->
+                <div class="form-bloco">
+                  <div class="form-bloco-titulo">
+                    <span class="material-symbols-outlined">photo_library</span>
+                    <h3>Fotos do Terreno e Loteamento</h3>
+                    <span class="badge-obrigatorio">Obrigatório (mín. 1 foto)</span>
+                  </div>
+                  <p class="form-bloco-dica">Envie fotos reais do terreno, limites, rua, topografia e vistas ao redor. A primeira foto será usada como capa.</p>
+
+                  <div class="upload-dropzone" id="uploadDropzone">
+                    <input type="file" id="inputFotosTerreno" name="images" accept="image/png, image/jpeg, image/jpg, image/webp" multiple class="upload-input-file">
+                    <div class="dropzone-conteudo">
+                      <div class="dropzone-icone">
+                        <span class="material-symbols-outlined">cloud_upload</span>
+                      </div>
+                      <p class="dropzone-texto-principal">
+                        <strong>Arraste suas fotos aqui</strong> ou <span class="dropzone-link">clique para selecionar</span>
+                      </p>
+                      <p class="dropzone-texto-secundario">Formatos aceitos: JPG, PNG, WEBP — até 5MB por foto</p>
+                    </div>
+                  </div>
+
+                  <!-- Container de Visualização Prévia (Thumbnails) -->
+                  <div class="preview-fotos-wrapper" id="previewWrapper">
+                    <div class="preview-fotos-header">
+                      <span class="preview-contador" id="previewContador">0 foto(s) selecionada(s)</span>
+                      <button type="button" class="btn-limpar-fotos" id="btnLimparFotos">Limpar todas</button>
+                    </div>
+                    <div class="preview-fotos-grid" id="previewFotosGrid">
+                      <!-- Miniaturas inseridas dinamicamente via JS -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. DADOS BÁSICOS & VALOR -->
+                <div class="form-bloco">
+                  <div class="form-bloco-titulo">
+                    <span class="material-symbols-outlined">sell</span>
+                    <h3>Valor e Categoria</h3>
+                  </div>
+
+                  <div class="form-linha form-grid-3">
+                    <div class="form-campo">
+                      <label for="campoTitulo">Título do Anúncio</label>
+                      <input type="text" id="campoTitulo" name="titulo" placeholder="Ex: Excelente Terreno Plano em Condomínio Fechado" required>
+                    </div>
+
+                    <div class="form-campo">
+                      <label for="campoPreco">Preço Total (R$)</label>
+                      <input type="text" id="campoPreco" name="price" placeholder="R$ 150.000,00" required>
+                    </div>
+
+                    <div class="form-campo">
+                      <label for="campoTipo">Tipo de Terreno</label>
+                      <select id="campoTipo" name="terrainType" required>
+                        <option value="">Selecione...</option>
+                        <option value="Urbano">Urbano (Cidade)</option>
+                        <option value="Residencial">Residencial / Condomínio</option>
+                        <option value="Comercial">Comercial</option>
+                        <option value="Rural">Rural / Chácara / Sítio</option>
+                        <option value="Industrial">Industrial</option>
+                        <option value="Misto">Misto</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. LOCALIZAÇÃO -->
+                <div class="form-bloco">
+                  <div class="form-bloco-titulo">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <h3>Localização do Imóvel</h3>
+                  </div>
+
+                  <div class="form-linha form-grid-2">
+                    <div class="form-campo">
+                      <label for="campoEndereco">Endereço Completo</label>
+                      <input type="text" id="campoEndereco" name="address" placeholder="Rua / Avenida, Número ou Quadra/Lote" required>
+                    </div>
+
+                    <div class="form-campo">
+                      <label for="campoBairro">Bairro / Loteamento</label>
+                      <input type="text" id="campoBairro" name="neighborhood" placeholder="Ex: Jardim das Palmeiras" required>
+                    </div>
+                  </div>
+
+                  <div class="form-linha form-grid-2">
+                    <div class="form-campo">
+                      <label for="campoCidade">Cidade</label>
+                      <input type="text" id="campoCidade" name="city" placeholder="Ex: Maringá, Londrina, São Paulo" required>
+                    </div>
+
+                    <div class="form-campo">
+                      <label for="campoReferencia">Ponto de Referência</label>
+                      <input type="text" id="campoReferencia" name="reference" placeholder="Ex: Próximo ao trevo principal ou escola municipal">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. CAMPOS TÉCNICOS: ÁREA, DIMENSÕES E TOPOGRAFIA -->
+                <div class="form-bloco">
+                  <div class="form-bloco-titulo">
+                    <span class="material-symbols-outlined">square_foot</span>
+                    <h3>Campos Técnicos e Dimensões</h3>
+                  </div>
+                  <p class="form-bloco-dica">Informe as metragens. A área total em m² é calculada automaticamente, podendo ser ajustada para formatos irregulares.</p>
+
+                  <div class="form-linha form-grid-4">
+                    <div class="form-campo">
+                      <label for="campoFrente">Frente / Largura (m)</label>
+                      <input type="number" id="campoFrente" name="front" step="0.01" min="0" placeholder="Ex: 12.00" required>
+                      <span class="campo-dica">Fachada principal do lote</span>
+                    </div>
+
+                    <div class="form-campo">
+                      <label for="campoFundo">Fundo / Comprimento (m)</label>
+                      <input type="number" id="campoFundo" name="depth" step="0.01" min="0" placeholder="Ex: 30.00" required>
+                      <span class="campo-dica">Profundidade do lote</span>
+                    </div>
+
+                    <div class="form-campo">
+                      <label for="campoArea">Área Total (m²)</label>
+                      <div class="input-com-sufixo">
+                        <input type="number" id="campoArea" name="area" step="0.01" min="0" placeholder="Ex: 360.00" required>
+                        <span class="sufixo">m²</span>
+                      </div>
+                      <span class="campo-dica" id="dicaCalculoArea">Calculado automaticamente</span>
+                    </div>
+
+                    <div class="form-campo">
+                      <label for="campoTopografia">Topografia</label>
+                      <select id="campoTopografia" name="topography" required>
+                        <option value="">Selecione...</option>
+                        <option value="Plano">Plano (Nível da rua)</option>
+                        <option value="Aclive">Aclive (Subida em relação à rua)</option>
+                        <option value="Declive">Declive (Descida em relação à rua)</option>
+                        <option value="Misto">Misto / Ondulado / Irregular</option>
+                      </select>
+                      <span class="campo-dica">Inclinação do terreno</span>
+                    </div>
+                  </div>
+
+                  <!-- Testada separada: só aparece em lotes de esquina ou irregulares -->
+                  <div class="form-linha form-grid-testada">
+                    <div class="form-campo">
+                      <label for="campoTestada">
+                        Testada (m)
+                        <span class="label-opcional">opcional</span>
+                      </label>
+                      <div class="input-com-sufixo">
+                        <input type="number" id="campoTestada" name="frontage" step="0.01" min="0" placeholder="Ex: 15.00">
+                        <span class="sufixo">m</span>
+                      </div>
+                      <span class="campo-dica">
+                        Preencha <strong>somente</strong> se a testada (divisa com via pública) for diferente da frente —
+                        comum em <strong>lotes de esquina</strong> ou <strong>irregulares</strong>.
+                        Se deixar em branco, a frente será usada como testada.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. INFRAESTRUTURA COMPLETA -->
+                <div class="form-bloco">
+                  <div class="form-bloco-titulo">
+                    <span class="material-symbols-outlined">construction</span>
+                    <h3>Infraestrutura Disponível</h3>
+                  </div>
+                  <p class="form-bloco-dica">Selecione todos os recursos e facilidades já implantados no terreno ou na rua.</p>
+
+                  <div class="infra-grid">
+                    <label class="infra-card">
+                      <input type="checkbox" name="infraestrutura_itens" value="Água Encanada">
+                      <div class="infra-card-conteudo">
+                        <span class="material-symbols-outlined">water_drop</span>
+                        <div class="infra-card-texto">
+                          <strong>Água Encanada</strong>
+                          <span>Rede de abastecimento público</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="infra-card">
+                      <input type="checkbox" name="infraestrutura_itens" value="Rede Elétrica">
+                      <div class="infra-card-conteudo">
+                        <span class="material-symbols-outlined">bolt</span>
+                        <div class="infra-card-texto">
+                          <strong>Rede Elétrica</strong>
+                          <span>Energia instalada ou em frente</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="infra-card">
+                      <input type="checkbox" name="infraestrutura_itens" value="Asfalto / Pavimentação">
+                      <div class="infra-card-conteudo">
+                        <span class="material-symbols-outlined">add_road</span>
+                        <div class="infra-card-texto">
+                          <strong>Asfalto / Pavimentação</strong>
+                          <span>Rua asfaltada ou com paver</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="infra-card">
+                      <input type="checkbox" name="infraestrutura_itens" value="Rede de Esgoto">
+                      <div class="infra-card-conteudo">
+                        <span class="material-symbols-outlined">plumbing</span>
+                        <div class="infra-card-texto">
+                          <strong>Rede de Esgoto</strong>
+                          <span>Coleta e saneamento básico</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="infra-card">
+                      <input type="checkbox" name="infraestrutura_itens" value="Iluminação Pública">
+                      <div class="infra-card-conteudo">
+                        <span class="material-symbols-outlined">light</span>
+                        <div class="infra-card-texto">
+                          <strong>Iluminação Pública</strong>
+                          <span>Postes e lâmpadas na rua</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="infra-card">
+                      <input type="checkbox" name="infraestrutura_itens" value="Murado / Cercado">
+                      <div class="infra-card-conteudo">
+                        <span class="material-symbols-outlined">fence</span>
+                        <div class="infra-card-texto">
+                          <strong>Murado / Cercado</strong>
+                          <span>Perímetro delimitado e seguro</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="infra-card">
+                      <input type="checkbox" name="infraestrutura_itens" value="Condomínio Fechado">
+                      <div class="infra-card-conteudo">
+                        <span class="material-symbols-outlined">security</span>
+                        <div class="infra-card-texto">
+                          <strong>Condomínio Fechado</strong>
+                          <span>Portaria 24h e controle de acesso</span>
+                        </div>
+                      </div>
+                    </label>
+
+                    <label class="infra-card">
+                      <input type="checkbox" name="infraestrutura_itens" value="Escritura e Registro">
+                      <div class="infra-card-conteudo">
+                        <span class="material-symbols-outlined">verified</span>
+                        <div class="infra-card-texto">
+                          <strong>Escritura e Registro</strong>
+                          <span>Documentação 100% regularizada</span>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- 6. OBSERVAÇÕES & DESCRIÇÃO -->
+                <div class="form-bloco">
+                  <div class="form-bloco-titulo">
+                    <span class="material-symbols-outlined">description</span>
+                    <h3>Descrição e Observações</h3>
+                  </div>
+
+                  <div class="form-campo">
+                    <label for="campoObservacoes">Detalhes do Terreno</label>
+                    <textarea id="campoObservacoes" name="observations" rows="4" placeholder="Descreva os diferenciais: insolação, vizinhança, facilidade de financiamento, se aceita permuta, zoneamento municipal, etc."></textarea>
+                  </div>
+                </div>
+
+                <!-- 7. DADOS DO ANUNCIANTE / VENDEDOR -->
+                <div class="form-bloco">
+                  <div class="form-bloco-titulo">
+                    <span class="material-symbols-outlined">badge</span>
+                    <h3>Contato do Vendedor / Corretor</h3>
+                  </div>
+
+                  <div class="form-linha form-grid-2">
+                    <div class="form-campo">
+                      <label for="campoVendedor">Nome do Vendedor / Imobiliária</label>
+                      <input type="text" id="campoVendedor" name="seller" placeholder="Seu nome ou imobiliária" required>
+                    </div>
+
+                    <div class="form-campo">
+                      <label for="campoContato">Telefone / WhatsApp para Negociação</label>
+                      <input type="text" id="campoContato" name="contact" placeholder="(00) 00000-0000" required>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 8. BOTÕES DE AÇÃO -->
+                <div class="form-acoes">
+                  <button type="button" class="btn-secundario" id="btnResetarForm">
+                    <span class="material-symbols-outlined">restart_alt</span>
+                    Limpar Formulário
+                  </button>
+
+                  <button type="submit" class="btn-publicar" id="btnSubmitTerreno">
+                    <span class="material-symbols-outlined btn-icone">publish</span>
+                    <span class="btn-texto">Publicar Terreno no Marketplace</span>
+                  </button>
+                </div>
+
+              </form>
+
+            </div>
+          </section>
+
+          <!-- ============================================================== -->
+          <!-- ABA 3: MEUS TERRENOS CADASTRADOS                               -->
+          <!-- ============================================================== -->
+          <section id="tab-meus-anuncios" class="tab-content" aria-labelledby="tabBtnAnuncios">
+            <div class="meus-anuncios-container">
+              <div class="meus-anuncios-cabecalho">
+                <div>
+                  <h2>Meus Lotes e Terrenos Cadastrados</h2>
+                  <p>Visualize e acompanhe o status de todos os seus anúncios na plataforma Gaion.</p>
+                </div>
+                <button type="button" class="btn-novo-terreno" id="btnCadastrarNovoAnuncio">
+                  <span class="material-symbols-outlined">add</span>
+                  Novo Anúncio
+                </button>
+              </div>
+
+              <div class="meus-anuncios-grid" id="meusAnunciosGrid">
+                <!-- Carregado via JavaScript -->
+                <div class="meus-anuncios-loading">
+                  <span class="material-symbols-outlined spin">progress_activity</span>
+                  <p>Carregando seus anúncios...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
   </div>
 
-<div class="cards" id="valor-liquido">
-<svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" viewBox="0 0 24 24"  ><g><rect fill="none" height="24" width="24"/></g><g><g><rect height="11" width="3.5" x="3.5" y="7"/><rect height="11" width="3.5" x="10.2" y="7"/><rect height="4" width="20" x="2" y="16"/><rect height="11" width="3.5" x="17" y="7"/><polygon points="12,1 2,6 2,8 22,8 22,6"/></g></g></svg>
-  <div class="cards-text">
-    <span>Valor líquido</span>
-    <span id="valor">R$ 0,00</span>
-  </div>
-</div>
-
-<div class="cards" id="terrenos-vendidos">
-  <svg  viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_89_27)">
-<path d="M7.98892 3.60942C7.79212 3.61098 7.60419 3.65461 7.46508 3.73102L0.221077 7.70638C0.150834 7.74491 0.095113 7.79065 0.057096 7.841C0.0190791 7.89135 -0.000488281 7.94532 -0.000488281 7.99982C-0.000488281 8.05432 0.0190791 8.10828 0.057096 8.15863C0.095113 8.20898 0.150834 8.25473 0.221077 8.29326L7.46508 12.2686C7.53528 12.3072 7.61864 12.3377 7.71039 12.3586C7.80214 12.3795 7.90048 12.3902 7.9998 12.3902C8.09911 12.3902 8.19745 12.3795 8.2892 12.3586C8.38095 12.3377 8.46431 12.3072 8.53452 12.2686L15.7785 8.29326C15.8488 8.25473 15.9045 8.20898 15.9425 8.15863C15.9805 8.10828 16.0001 8.05432 16.0001 7.99982C16.0001 7.94532 15.9805 7.89135 15.9425 7.841C15.9045 7.79065 15.8488 7.74491 15.7785 7.70638L8.53452 3.73102C8.46302 3.69175 8.3779 3.66075 8.28418 3.63987C8.19046 3.61898 8.09006 3.60862 7.98892 3.60942ZM7.9998 4.61102L9.39388 5.37614C9.19485 5.45216 9.00197 5.54336 8.81692 5.64894C8.3646 5.90654 7.94364 6.25278 7.69788 6.7107C6.72236 6.5571 5.72572 6.46462 4.743 6.39822L7.9998 4.61102ZM10.4473 5.95422L14.1752 7.99982L12.9529 8.67038C11.7028 7.73278 10.1801 7.19198 8.56236 6.86398C8.72524 6.67598 8.95452 6.49118 9.2126 6.34414C9.6014 6.12286 10.0505 5.98782 10.3267 5.9755C10.3677 5.97464 10.4084 5.96746 10.4473 5.95422ZM3.44044 7.11326C3.46693 7.12018 3.49405 7.12436 3.5214 7.12574C6.62956 7.29694 9.92956 7.60222 12.1732 9.09822L11.6398 9.39102C10.4251 8.60718 9.03148 8.03838 7.29916 8.1283C6.2662 8.1819 5.11196 8.4715 3.80476 9.08638L1.82476 7.99982L3.44044 7.11326ZM7.80172 8.88606C8.96492 8.90814 9.9262 9.2915 10.8353 9.83262L7.9998 11.3886L4.68412 9.56894C5.88828 9.0659 6.90492 8.8691 7.80172 8.88606Z" fill="#531D1A"/>
-</g>
-<defs>
-<clipPath id="clip0_89_27">
-<rect width="16" height="16" fill="white"/>
-</clipPath>
-</defs>
-</svg>
-
-  <div class="cards-text">
-  <span>Lotes vendidos:</span> 
-  <span id="vendidos">0</span>
-  </div>
-</div>
-
-<div class="cards" id="terrenos-vistos">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" ><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/></svg>
-
-  <div class="cards-text">
-  <span>Visualizações dos terrenos:</span> 
-  <span id="visto">0</span>
-  </div>
-</div>
- <div class="grafico-container">
-    <canvas id="graficoValorLiquido"  height="100"></canvas>
-  </div>
-</div>
-</div>
-</main>
-</div>
   <script src="../../Universal/sidebar.js" data-prefix="../../"></script>
+  <script src="../../Universal/auth.js"></script>
   <script src="painel.js"></script>
 </body>
 </html>

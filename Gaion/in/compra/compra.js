@@ -19,7 +19,8 @@ function setSrc(idElemento, src) {
 }
 
 if (id) {
-  fetch(`http://127.0.0.1:5000/api/terrenos/${id}`)
+  const baseUrl = window.location.port === "5000" ? "" : "http://localhost:5000";
+  fetch(`${baseUrl}/api/terrenos/${id}`)
     .then(response => {
       if (!response.ok) {
         throw new Error('Terreno não encontrado');
@@ -27,6 +28,12 @@ if (id) {
       return response.json();
     })
     .then(p => {
+      setTextContent("titulo-terreno", p.titulo || `Terreno em ${p.cidade || 'Picos'}`);
+      
+      const localCabecalho = [p.bairro, p.cidade].filter(Boolean).join(" - ") || p.cidade || "Localização não informada";
+      setTextContent("local-cabecalho", localCabecalho);
+      setTextContent("endereco-cabecalho", p.endereco || "");
+
       setTextContent("area", p.area || "-");
       
       let precoTexto = p.preco || "-";
@@ -35,13 +42,17 @@ if (id) {
       }
       setTextContent("preco", precoTexto);
       
-      setSrc("imagem-grande", p.imagem);
-      setTextContent("comprimento", p.comprimento || "-");
-      setTextContent("largura", p.largura || "-");
+      let fotoSrc = p.imagem || "/Gaion/imagens/placeholder.png";
+      if (fotoSrc.startsWith("/") && window.location.port !== "5000") {
+        fotoSrc = `http://localhost:5000${fotoSrc}`;
+      }
+      setSrc("imagem-grande", fotoSrc);
+      setTextContent("comprimento", p.comprimento || p.fundo || "-");
+      setTextContent("largura", p.largura || p.frente || "-");
       setTextContent("tipo", p.tipo || "-");
 
       setTextContent("bairro", p.bairro || "-");
-      setTextContent("cidade", p.cidade || "Picos - PI");
+      setTextContent("cidade", p.cidade || "-");
       setTextContent("endereco", p.endereco || "-");
       setTextContent("referencia", p.referencia || "-");
       setTextContent("testada", p.testada || "-");

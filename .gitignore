@@ -1,0 +1,26 @@
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Banco de dados local
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Uploads locais de teste
+Gaion/imagens/uploads/
+
+# Logs e sistema
+*.log
+.DS_Store
+Thumbs.db

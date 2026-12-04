@@ -33,12 +33,16 @@ window.login = async function(event) {
   const isVendedor = document.getElementById('caixinha').checked;
   const cpf = isVendedor ? document.getElementById('cpf').value : null;
 
+  const botaoLogin = document.getElementById('Login');
+
   if (!email || !senha) {
     alert("Por favor, preencha o e-mail e a senha.");
     return false;
   }
 
   try {
+    botaoLogin.disabled = true;
+    botaoLogin.value = "Entrando...."
     const response = await fetch('http://localhost:5000/api/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -46,21 +50,25 @@ window.login = async function(event) {
     });
     
     const data = await response.json();
-
     if (response.ok) {
       alert(data.mensagem); // Pode ser trocado por um aviso mais bonito (ex: toast) futuramente
-      if (data.token) {
-        localStorage.setItem("gaion_token", data.token);
+      const token = data.token || data.access_token;
+      if (token) {
+        localStorage.setItem("gaion_token", token);
       }
-      localStorage.setItem("usuarioLogado", JSON.stringify(data.usuario));
+      if (data.usuario) {
+        localStorage.setItem("usuarioLogado", JSON.stringify(data.usuario));
+      }
       window.location.href = "../../in/iniciar.html";
     } else {
-      alert("Erro: " + data.erro);
+      alert("Erro: " + (data.mensagem || data.erro || "Erro desconhecido"));
     }
   } catch (error) {
     console.error("Erro ao tentar logar:", error);
     alert("Erro ao tentar conectar com o servidor. Verifique se a API está rodando.");
-  }
-  
+  } finally {
+      botaoLogin.disabled = false;
+      botaoLogin.value = "Entrar";
+    }
   return false;
 };

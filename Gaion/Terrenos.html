@@ -9,6 +9,11 @@
     <link rel="stylesheet" href="r.css">
 </head>
 <body>
+    <div style="max-width: 90vw; margin: 0 auto 15px;">
+        <a href="in/Painel/painel.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #531D1A; font-weight: bold; background: #FFFFFF; padding: 8px 16px; border-radius: 8px; border: 1px solid #531D1A;">
+            ← Voltar ao Painel do Vendedor
+        </a>
+    </div>
     <!-- Notificação Toast -->
     <div id="toast" class="toast">Terreno cadastrado com sucesso!</div>
     <form id="terrainForm">
@@ -117,6 +122,36 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="form-section">
+                    <h3>Infraestrutura Disponível</h3>
+                    <div class="infra-options-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                            <input type="checkbox" name="infraestrutura_itens" value="Água Encanada"> Água Encanada
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                            <input type="checkbox" name="infraestrutura_itens" value="Rede Elétrica"> Rede Elétrica
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                            <input type="checkbox" name="infraestrutura_itens" value="Asfalto / Pavimentação"> Asfalto / Pavimentação
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                            <input type="checkbox" name="infraestrutura_itens" value="Rede de Esgoto"> Rede de Esgoto
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                            <input type="checkbox" name="infraestrutura_itens" value="Iluminação Pública"> Iluminação Pública
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                            <input type="checkbox" name="infraestrutura_itens" value="Murado / Cercado"> Murado / Cercado
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                            <input type="checkbox" name="infraestrutura_itens" value="Condomínio Fechado"> Condomínio Fechado
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                            <input type="checkbox" name="infraestrutura_itens" value="Escritura Regularizada"> Escritura Regularizada
+                        </label>
+                    </div>
+                </div>
     <div class="form-section">
                 <h3>Informações do Vendedor</h3>
                 <div class="form-row">
@@ -144,6 +179,7 @@
         </div>
     </div>
  
+    <script src="Universal/auth.js"></script>
     <script src="Terrenos.js"></script>
 </body>
 </html>

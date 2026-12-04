@@ -2,7 +2,7 @@
 
 > **Projeto:** Gaion (Marketplace de Terrenos e Loteamentos)  
 > **Duração:** 10 Semanas (~2 Meses e Meio)  
-> **Stack Principal:** Python (Flask, SQLite), HTML5/CSS3/JavaScript Modular, Leaflet/Maps, Google Ads & Meta Ads.
+> **Stack Principal:** Python (Flask, PostgreSQL), HTML5/CSS3/JavaScript Modular, Leaflet/Maps, Google Ads & Meta Ads.
 
 ---
 
@@ -11,7 +11,7 @@
 | Membro | Cargo / Foco | Responsabilidade Chave |
 | :--- | :--- | :--- |
 | **Otávio** | Front-end & Assistente de Back-end | Construção de interfaces, responsividade mobile-first, integração API com JavaScript (`fetch`/`Axios`), modais, componentes dinâmicos e apoio a rotas backend. |
-| **Cauã** | Back-end Lead | Arquitetura de banco de dados (SQLite), segurança e autenticação (JWT/Sessões/Hash), APIs RESTful (`api1.py`), otimização de queries, uploads, filtros e CRUDs. |
+| **Cauã** | Back-end Lead | Arquitetura de banco de dados (PostgreSQL), segurança e autenticação (JWT/Sessões/Hash), APIs RESTful (`api1.py`), otimização de queries, uploads, filtros e CRUDs. |
 | **Rauan** | Marketing: Branding & Copywriting | Tom de voz da marca, redação persuasiva do site (textos, CTAs, descrições), roteiros de vídeos, e-mails transacionais e artigos sobre investimentos. |
 | **Jadsom** | Marketing: Aquisição, Tráfego & Parcerias | Funil de aquisição de compradores e vendedores, gestão de campanhas (Google Ads & Meta Ads), captação de loteadoras e imobiliárias parceiras. |
 | **Gabriel Sousa** | Marketing: Design, Social Media & Engajamento | Identidade visual das redes, criação de criativos/banners, produção de reels/carrosséis educativos e gestão de comunidade e leads. |
@@ -51,14 +51,14 @@ flowchart TD
 * **Objetivo da Semana:** Estabelecer a segurança base de usuários/senhas e criar a identidade textual da marca.
 
 #### Tarefas por Membro:
-- [ ] **Cauã (Back-end)**:
-  - [ ] Refatorar autenticação no `api1.py` com hashing seguro de senhas (`bcrypt` ou `werkzeug.security`).
-  - [ ] Implementar autenticação via JWT (`Flask-JWT-Extended`) ou sessões seguras com cookies `HttpOnly` e `SameSite`.
-  - [ ] Criar decoradores para proteger rotas autenticadas, impedindo que usuários manipulem IDs de terceiros.
-- [ ] **Otávio (Front-end/Back Assist.)**:
-  - [ ] Atualizar as telas e modais de login/cadastro (`Conta/` e componentes) para lidar com o token JWT de forma segura.
-  - [ ] Criar utilitário JS de requisições autenticadas para injetar automaticamente o header `Authorization: Bearer <token>`.
-  - [ ] Implementar validação visual imediata nos inputs (senhas fracas, e-mail inválido, confirmação de senha).
+- [x] **Cauã (Back-end)**:
+  - [x] Refatorar autenticação no `api1.py` com hashing seguro de senhas (`bcrypt` ou `werkzeug.security`).
+  - [x] Implementar autenticação via JWT (`Flask-JWT-Extended`) ou sessões seguras com cookies `HttpOnly` e `SameSite`.
+  - [x] Criar decoradores para proteger rotas autenticadas, impedindo que usuários manipulem IDs de terceiros.
+- [x] **Otávio (Front-end/Back Assist.)**:
+  - [x] Atualizar as telas e modais de login/cadastro (`Conta/` e componentes) para lidar com o token JWT de forma segura.
+  - [x] Criar utilitário JS de requisições autenticadas para injetar automaticamente o header `Authorization: Bearer <token>`.
+  - [x] Implementar validação visual imediata nos inputs (senhas fracas, e-mail inválido, confirmação de senha).
 - [ ] **Rauan (Marketing/Copy)**:
   - [ ] Criação do **Manual de Tom de Voz da Gaion** (linguagem acessível, transparente e focada em valor patrimonial).
   - [ ] Redação dos textos institucionais da Home e das mensagens de erro e sucesso do sistema.
@@ -75,12 +75,12 @@ flowchart TD
 * **Objetivo da Semana:** Deixar o banco de dados pronto para terrenos com fotos e iniciar a autoridade nas redes.
 
 #### Tarefas por Membro:
-- [ ] **Cauã (Back-end)**:
-  - [ ] Modelar e migrar o banco SQLite (`cadastro.db`) para suportar: tabela de terrenos completa, tabela de imagens relacionadas e tabela de logs.
-  - [ ] Criar rotas para recuperação de perfil do usuário (`GET /api/usuario/me` e `PUT /api/usuario/me`).
-- [ ] **Otávio (Front-end/Back Assist.)**:
-  - [ ] Estruturar a página de Perfil do Usuário (`Perfil/perfil.html`), permitindo visualizar e editar dados de contato e foto de perfil.
-  - [ ] Padronizar os estilos globais de botões, formulários e tipografia (`Universal/global.css`).
+- [x] **Cauã (Back-end)**:
+  - [x] Modelar e migrar o banco PostgreSQL para suportar: tabela de terrenos completa, tabela de imagens relacionadas e tabela de logs.
+  - [x] Criar rotas para recuperação de perfil do usuário (`GET /api/usuario/me` e `PUT /api/usuario/me`).
+- [x] **Otávio (Front-end/Back Assist.)**:
+  - [x] Estruturar a página de Perfil do Usuário (`Perfil/perfil.html`), permitindo visualizar e editar dados de contato e foto de perfil.
+  - [x] Padronizar os estilos globais de botões, formulários e tipografia (`Universal/global.css`).
 - [ ] **Rauan (Marketing/Copy)**:
   - [ ] Roteirizar série de 4 posts para o Instagram: *"Por que investir em terrenos é mais seguro que a poupança?"*.
   - [ ] Escrever o texto da página de "Termos de Uso" e "Política de Privacidade" da plataforma.
@@ -102,10 +102,10 @@ flowchart TD
 - [ ] **Cauã (Back-end)**:
   - [ ] Criar a rota `POST /api/terrenos` recebendo `multipart/form-data` com validação de extensão (`.png`, `.jpg`, `.jpeg`, `.webp`) e tamanho máximo (5MB).
   - [ ] Gerar hash único (`uuid`) para os arquivos salvos em disco e gravar os caminhos no banco de dados.
-- [ ] **Otávio (Front-end/Back Assist.)**:
-  - [ ] Criar o formulário completo de cadastro de terrenos no `painel.html` com suporte a drag-and-drop e seleção múltipla de fotos.
-  - [ ] Implementar visualização prévia (thumbnail preview) das imagens com opção de remover foto antes do envio.
-  - [ ] Incluir campos técnicos: área total ($m^2$), testada/frente, fundo, topografia (plano/aclive/declive) e infraestrutura.
+- [x] **Otávio (Front-end/Back Assist.)**:
+  - [x] Criar o formulário completo de cadastro de terrenos no `painel.html` com suporte a drag-and-drop e seleção múltipla de fotos.
+  - [x] Implementar visualização prévia (thumbnail preview) das imagens com opção de remover foto antes do envio.
+  - [x] Incluir campos técnicos: área total ($m^2$), testada/frente, fundo, topografia (plano/aclive/declive) e infraestrutura.
 - [ ] **Rauan (Marketing/Copy)**:
   - [ ] Redação da página explicativa para proprietários e corretores: *"Como cadastrar seu terreno para vender mais rápido"*.
   - [ ] Criação de modelo de texto persuasivo padrão para descrição de lotes.
@@ -125,12 +125,12 @@ flowchart TD
 - [ ] **Cauã (Back-end)**:
   - [ ] Otimizar o endpoint `GET /api/terrenos/<id>` trazendo fotos ordenadas, dados do proprietário/corretor e contador de acessos (`views_count`).
   - [ ] Criar endpoint `GET /api/terrenos/destaques` para carregar os terrenos mais visitados na home.
-- [ ] **Otávio (Front-end/Back Assist.)**:
-  - [ ] Construir a página `detalhes.html`:
-    - [ ] Galeria de fotos responsiva com carrossel dinâmico e modal de zoom.
-    - [ ] Grid organizado com todas as características do lote (água, energia, asfalto, documentação/escritura).
-    - [ ] Card de contato do anunciante com botão de ação principal.
-    - [ ] Integração de mapa interativo (Leaflet.js com OpenStreetMap ou Google Maps Embed).
+- [x] **Otávio (Front-end/Back Assist.)**:
+  - [x] Construir a página `detalhes.html`:
+    - [x] Galeria de fotos responsiva com carrossel dinâmico e modal de zoom.
+    - [x] Grid organizado com todas as características do lote (água, energia, asfalto, documentação/escritura).
+    - [x] Card de contato do anunciante com botão de ação principal.
+    - [x] Integração de mapa interativo (Leaflet.js com OpenStreetMap ou Google Maps Embed).
 - [ ] **Rauan (Marketing/Copy)**:
   - [ ] Roteirizar vídeo curto de demonstração da navegação na página de detalhes.
   - [ ] Redação de 2 artigos educativos para blog/artigos da Gaion sobre documentação de terrenos.
@@ -151,13 +151,13 @@ flowchart TD
 - [ ] **Cauã (Back-end)**:
   - [ ] Refatorar a rota `GET /api/terrenos` para aceitar múltiplos filtros via query parameters (`?min_preco=...&max_preco=...&cidade=...&area_min=...&topografia=...`).
   - [ ] Implementar paginação no backend (`?page=1&limit=12`) e retorno do total de páginas.
-  - [ ] Criar índices nas colunas mais consultadas do SQLite para garantir consultas instantâneas.
-- [ ] **Otávio (Front-end/Back Assist.)**:
-  - [ ] Construir a barra lateral e superior de filtros na página `busca.html` / `iniciar.html`:
-    - [ ] Sliders interativos de faixa de preço e metragem ($m^2$).
-    - [ ] Checkboxes de infraestrutura (água encanada, rede elétrica, pavimentação).
-    - [ ] Cards de terrenos com skeleton loading durante o carregamento dos dados.
-    - [ ] Navegação por páginas (paginação visual numerada).
+  - [ ] Criar índices nas colunas mais consultadas do PostgreSQL para garantir consultas instantâneas.
+- [x] **Otávio (Front-end/Back Assist.)**:
+  - [x] Construir a barra lateral e superior de filtros na página `busca.html` / `iniciar.html`:
+    - [x] Sliders interativos de faixa de preço e metragem ($m^2$).
+    - [x] Checkboxes de infraestrutura (água encanada, rede elétrica, pavimentação).
+    - [x] Cards de terrenos com skeleton loading durante o carregamento dos dados.
+    - [x] Navegação por páginas (paginação visual numerada).
 - [ ] **Rauan (Marketing/Copy)**:
   - [ ] Otimização dos textos de busca vazia (*"Ops! Não encontramos terrenos com esses filtros. Que tal expandir a busca para cidades vizinhas?"*).
   - [ ] Criação de títulos chamativos para as categorias de busca (ex: *"Lotes em Condomínio"*, *"Chácaras & Sítios"*).
@@ -284,11 +284,11 @@ flowchart TD
 ### 💻 Desenvolvimento (Otávio & Cauã)
 - [ ] Autenticação robusta (JWT / Sessões protegidas + senhas criptografadas)
 - [ ] Sistema completo de upload e validação de múltiplas imagens por terreno
-- [ ] Página de Detalhes interativa com galeria de fotos, especificações técnicas e mapas
+- [x] Página de Detalhes interativa com galeria de fotos, especificações técnicas e mapas
 - [ ] Sistema de busca com múltiplos filtros (preço, dimensões, localização) e paginação eficiente
 - [ ] Sistema de Favoritos sincronizado em tempo real com o banco de dados
 - [ ] Painel do Vendedor com CRUD completo (Cadastrar, Editar dados/preço, Pausar e Excluir)
-- [ ] Integração com WhatsApp gerando mensagens pré-formatadas para compra rápida
+- [x] Integração com WhatsApp gerando mensagens pré-formatadas para compra rápida
 - [ ] Interface 100% responsiva (Mobile-First) com alertas modernos (Toasts)
 
 ### 📣 Marketing & Crescimento (Rauan, Jadsom & Gabriel Sousa)

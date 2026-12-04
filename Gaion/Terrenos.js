@@ -143,15 +143,24 @@ form.addEventListener('submit', (e) => {
     formData.append('observations', document.getElementById('observations').value);
     formData.append('contact', document.getElementById('contact').value);
 
+    // Infraestrutura selecionada
+    const checkboxesInfra = document.querySelectorAll('input[name="infraestrutura_itens"]:checked');
+    const infraArray = Array.from(checkboxesInfra).map(cb => cb.value);
+    formData.append('infraestrutura', infraArray.join(', '));
+
     // Imagens
     selectedFiles.forEach((file) => {
         formData.append('images', file);
     });
 
-    fetch('http://127.0.0.1:5000/api/terrenos', {
-        method: 'POST',
-        body: formData
-    })
+    const token = localStorage.getItem('gaion_token');
+    const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
+
+    const reqPromise = (typeof window.authFetch === 'function')
+        ? window.authFetch('/api/terrenos', { method: 'POST', body: formData })
+        : fetch('http://127.0.0.1:5000/api/terrenos', { method: 'POST', headers: headers, body: formData });
+
+    reqPromise
     .then(response => response.json())
     .then(data => {
         console.log("Resposta da API:", data);        // Imagem do card
@@ -166,7 +175,7 @@ form.addEventListener('submit', (e) => {
 
         card.addEventListener('click', () => {
             if(data.id) {
-                const url = new URL("in/compra/compra.html", window.location.href);
+                const url = new URL("in/detalhes/detalhes.html", window.location.href);
                 url.searchParams.set("id", data.id);
                 window.location.href = url.toString();
             }
@@ -278,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         card.addEventListener('click', () => {
             if (t.id) {
-                const url = new URL("in/compra/compra.html", window.location.href);
+                const url = new URL("in/detalhes/detalhes.html", window.location.href);
                 url.searchParams.set("id", t.id);
                 window.location.href = url.toString();
             }

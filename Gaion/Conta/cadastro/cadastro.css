@@ -160,6 +160,7 @@ input:-webkit-autofill:active {
 
 .collumn {
   display: grid;
+  align-content: start;
 }
 
 /* ==========================================================================
@@ -171,6 +172,7 @@ input:-webkit-autofill:active {
   align-items: flex-end;
   gap: 0;
   width: 13vw;
+  height: 44px;
   max-width: 760px;
   border-bottom: 1.7px solid #531D1A;
   padding-bottom: 0;
@@ -336,7 +338,30 @@ input:-webkit-autofill:active {
   height: auto;
   aspect-ratio: 1 / 1;
 }
+/* Trilho cinza onde a barra anda */
+.forca-senha-container {
+  width: 100%;
+  height: 5px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+}
 
+/* A barrinha colorida que cresce com animação */
+.barra-forca {
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* O texto explicativo */
+.texto-forca {
+  font-size: 0.75rem;
+  margin-top: 4px;
+  font-family: 'Kantumruy-pro', sans-serif;
+  display: block;
+}
 /* ==========================================================================
    RESPONSIVIDADE (MEDIA QUERIES)
    ========================================================================== */

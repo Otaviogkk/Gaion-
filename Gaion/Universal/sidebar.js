@@ -10,9 +10,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.head.appendChild(cssLink);
   const usuarioLogadoStr = localStorage.getItem("usuarioLogado");
   const usuarioLogado = usuarioLogadoStr ? JSON.parse(usuarioLogadoStr) : null;
-  const isVendedor = usuarioLogado && usuarioLogado.is_vendedor;
-  
-  const painelLink = isVendedor ? `<a href="${prefix}in/Painel/painel.html" class="bnt-min"> <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960"  fill="currentColor"><path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg><span>Painel</span></a>` : '';
+  // Verifica is_vendedor como booleano (suporta int 1 e bool true)
+  const isVendedor = usuarioLogado && (usuarioLogado.is_vendedor === true || usuarioLogado.is_vendedor === 1);
+
+  function _buildPainelLink(prefix) {
+    return `<a href="${prefix}in/Painel/painel.html" class="bnt-min"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M520-600v-240h320v240H520ZM120-440v-400h320v400H120Zm400 320v-400h320v400H520Zm-400 0v-240h320v240H120Zm80-400h160v-240H200v240Zm400 320h160v-240H600v240Zm0-480h160v-80H600v80ZM200-200h160v-80H200v80Zm160-320Zm240-160Zm0 240ZM360-280Z"/></svg><span>Painel</span></a>`;
+  }
+
+  const painelLink = isVendedor ? _buildPainelLink(prefix) : '';
 
   const sidebarHTML = `
   <aside class="sidebar">
@@ -59,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="min-aside-cont">
                   <a href="${prefix}in/Perfil/perfil.html" class="bnt-min"><svg viewBox="0 0 28 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 0C21.732 0 28 6.24884 28 13.957L27.9951 14.3164C27.8035 21.8305 21.6112 27 14 27C6.3888 27 0.196501 21.8305 0.00488281 14.3164L0 13.957C0 6.24884 6.26801 0 14 0ZM14 2C7.36677 2 2 7.35921 2 13.957C2.00002 16.5285 2.83216 18.8095 4.26562 20.6221C5.37688 19.8792 6.67799 19.4747 8.01953 19.4746H19.1289C20.5697 19.4746 22.2901 19.9427 23.5947 20.7939C25.1135 18.9547 26 16.6106 26 13.957C26 7.35921 20.6332 2 14 2ZM14.0547 6C15.6606 6 17.2014 6.6094 18.3369 7.69336C19.4722 8.77728 20.1104 10.2475 20.1104 11.7803C20.1103 13.3131 19.4723 14.7833 18.3369 15.8672C17.2014 16.9511 15.6606 17.5596 14.0547 17.5596C12.4489 17.5595 10.9089 16.9511 9.77344 15.8672C8.63797 14.7833 8.00008 13.3131 8 11.7803C8 10.2474 8.63805 8.7773 9.77344 7.69336C10.9089 6.60947 12.4489 6.00008 14.0547 6Z" fill="currentColor"/></svg><span>Perfil</span></a>
                   ${painelLink}
-                  <a href="${prefix}Conta/index.html" class="bnt-min" onclick="localStorage.removeItem('usuarioLogado');"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960" fill="currentColor"  ><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg><span>Sair</span></a>
+                  <a href="#" class="bnt-min" onclick="window.fazerLogout(event);"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 -960 960 960" fill="currentColor"  ><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg><span>Sair</span></a>
 
           </div>    
         </div>
@@ -110,7 +115,7 @@ function close(e) {
 
   closeTimeout = setTimeout(() => {
     if (!sidebar.contains(e.relatedTarget) && !(minCont && minCont.classList.contains("active"))) {
-      sidebar.classList.remove("collapsed");
+      sidebar.classList.remove("collapsed"); 
     }
   }, 300); // Delay de 300 ms
 }
@@ -131,4 +136,48 @@ function updateSidebarBehavior() {
 
   desktopQuery.addEventListener("change", updateSidebarBehavior);
   updateSidebarBehavior();
+
+  window.fazerLogout = function(event){
+    if (event) event.preventDefault();
+    localStorage.removeItem('usuarioLogado');
+    localStorage.removeItem('gaion_token');  
+    const scriptTag = document.querySelector('script[src*="sidebar.js"]');
+    const prefix = scriptTag ? scriptTag.getAttribute('data-prefix') || '../' : '../';
+    window.location.href = `${prefix}Conta/index.html`;
+  }
+
+  // Verifica is_vendedor via API em background e adiciona o link do Painel se necessário
+  // (corrige sessões antigas onde is_vendedor pode estar desatualizado no localStorage)
+  const tokenSalvo = localStorage.getItem('gaion_token');
+  if (tokenSalvo && !isVendedor) {
+    fetch('http://localhost:5000/api/usuario/me', {
+      headers: { 'Authorization': `Bearer ${tokenSalvo}` }
+    })
+    .then(r => r.ok ? r.json() : null)
+    .then(userData => {
+      if (userData && (userData.is_vendedor === true || userData.is_vendedor === 1)) {
+        // Atualiza o localStorage com o dado correto
+        const userAtual = JSON.parse(localStorage.getItem('usuarioLogado') || '{}');
+        userAtual.is_vendedor = true;
+        localStorage.setItem('usuarioLogado', JSON.stringify(userAtual));
+
+        // Adiciona o link do Painel dinamicamente no menu
+        const minAside = document.querySelector('.min-aside-cont');
+        if (minAside) {
+          const perfilLink = minAside.querySelector('a[href*="perfil"]');
+          const novoLink = document.createElement('div');
+          novoLink.innerHTML = _buildPainelLink(prefix);
+          if (perfilLink && perfilLink.nextSibling) {
+            minAside.insertBefore(novoLink.firstChild, perfilLink.nextSibling);
+          } else if (minAside.firstChild) {
+            minAside.insertBefore(novoLink.firstChild, minAside.firstChild.nextSibling);
+          } else {
+            minAside.appendChild(novoLink.firstChild);
+          }
+        }
+      }
+    })
+    .catch(() => {}); // Silencia erro se API não estiver rodando
+  }
+
 });

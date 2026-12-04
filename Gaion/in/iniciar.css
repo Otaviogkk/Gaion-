@@ -89,7 +89,7 @@ main{
   font-size: max(1.4em, 15.2px);
   font-weight: 700;
   color: #5a120a;
-  font-family: "Kantumruy-pro",Georgia, serif;
+  font-family: "Kantumruy-pro", "Kantumruy Pro", sans-serif;
 }
 .bolhinas {
   position: absolute;
@@ -139,15 +139,10 @@ main{
   width: 100%;
   overflow: hidden;
   position: relative;
+  min-height: 250px;
 }
 
-.track {
-  display: flex;
-  transition: transform 0.6s ease;
-  position: relative;
-  z-index: 1;
-  gap: 1vw;
-}
+.track,
 .track2,
 .track3 {
   display: flex;
@@ -155,25 +150,97 @@ main{
   position: relative;
   z-index: 1;
   gap: 1vw;
+  align-items: stretch;
 }
 
-
 .item {
-  flex-grow: 0 0 auto;
-  width: calc(100% / 3); /* 3 por vez */
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  width: calc((100% - 2vw) / 3);
+  height: 250px;
   position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
 }
 
 .item img {
   width: 100%;
   height: 100%;
-  max-width: 28vw;
-  max-height: 31vh;
   object-fit: cover;
-  border-radius: 8px;
-  cursor: pointer;
-   box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  display: block;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.item:hover img {
+  transform: scale(1.03);
+}
+
+/* Quando há apenas um terreno cadastrado na divisão */
+.track.single-item,
+.track2.single-item,
+.track3.single-item {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.track.single-item .item,
+.track2.single-item .item,
+.track3.single-item .item {
+  width: 100%;
+  max-width: 380px;
+  height: 250px;
+  border-radius: 12px;
+}
+
+.track.single-item .item img,
+.track2.single-item .item img,
+.track3.single-item .item img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+/* Estilo do card de informações dentro do item do carrossel */
+.item .info {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  max-width: calc(100% - 1.2rem);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.5rem;
+  color: #3a1a12;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.item .info .linha {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 12px;
+  margin-bottom: 0.2em;
+  font-family: "Chakra Petch", Georgia, serif;
+  color: #3a1a12;
+}
+
+.item .info .linha svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.item .info .preco {
+  margin-top: 0.2em;
+  font-size: 16px;
+  font-weight: 700;
+  color: #5a120a;
+  font-family: "Kantumruy-pro", "Kantumruy Pro", sans-serif;
 }
 
 /* setas */
@@ -627,4 +694,179 @@ main{
 }
 
 
+}
+
+
+/* === Semana 5: Quick Filters Bar, Skeleton Loading & Paginação === */
+.quick-filters-bar {
+  width: 93vw;
+  margin: 18px auto 14px;
+  padding: 12px 18px;
+  background: var(--bg-main);
+  border: 2px solid var(--text-main);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0px var(--bg-sec);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.quick-filters-title {
+  font-family: "Chakra Petch", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-accent);
+  text-transform: uppercase;
+}
+
+.quick-filters-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-filter-pill {
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--text-main);
+  background: var(--bg-sec);
+  color: var(--text-main);
+  font-family: "Chakra Petch", Georgia, serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.quick-filter-pill:hover {
+  background: var(--text-accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.quick-filter-pill.highlight {
+  background: var(--text-accent);
+  color: #fff;
+}
+
+.skeleton-card {
+  background: var(--bg-main);
+  border: 2px solid rgba(49, 0, 0, 0.18);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0px var(--bg-sec);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 400px;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #efe7e1 25%, #f9f5f2 50%, #efe7e1 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s infinite linear;
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-img {
+  width: 100%;
+  height: 220px;
+}
+
+.skeleton-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.skeleton-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.skeleton-badge {
+  width: 82px;
+  height: 24px;
+  border-radius: 8px;
+}
+
+.skeleton-dims {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.skeleton-dim {
+  height: 48px;
+  border-radius: 10px;
+}
+
+.skeleton-btn {
+  height: 40px;
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 26px auto 36px;
+}
+
+.page-btn {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid var(--text-main);
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Chakra Petch", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px var(--bg-sec);
+  transition: all 0.2s ease;
+}
+
+.page-btn:hover:not(:disabled):not(.active) {
+  background: var(--bg-sec);
+  transform: translateY(-2px);
+}
+
+.page-btn.active {
+  background: var(--text-accent);
+  color: #fff;
+  box-shadow: 3px 3px 0px var(--text-main);
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.page-ellipsis {
+  padding: 0 6px;
+  font-family: "Chakra Petch", Georgia, serif;
+  font-weight: 700;
+  color: var(--text-accent);
 }

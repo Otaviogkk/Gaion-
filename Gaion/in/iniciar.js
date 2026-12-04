@@ -1,23 +1,34 @@
 document.addEventListener("DOMContentLoaded", () => {
-  fetch('http://127.0.0.1:5000/api/terrenos')
+  renderIniciarSkeletons(6);
+
+  const apiUrl = window.location.port === "5000" ? "/api/terrenos" : "http://localhost:5000/api/terrenos";
+  fetch(apiUrl)
     .then(response => response.json())
-    .then(data => {
+    .then(rawData => {
+      const data = Array.isArray(rawData) ? rawData : (rawData.terrenos || []);
       const produtos = data.map(t => {
         let p = t.preco || "—";
         if (p !== "—" && !p.toString().includes("R$")) {
           p = `R$ ${p}`;
         }
+        let foto = t.imagem || "/Gaion/imagens/placeholder.png";
+        if (foto.startsWith("/") && window.location.port !== "5000") {
+          foto = `http://localhost:5000${foto}`;
+        }
+        const localTexto = t.bairro || t.endereco || t.cidade || "—";
         return {
           id: t.id,
-          url: t.imagem,
-          link: "compra/compra.html",
+          url: foto,
+          link: "detalhes/detalhes.html",
           area: t.area ? `${t.area} m²` : "—",
-          local: t.bairro || t.endereco || "—",
+          local: localTexto,
           preco: p,
-          Largura: t.largura || "—",
-          Comprimento: t.comprimento || "—",
+          Largura: t.largura || t.frente || "—",
+          Comprimento: t.comprimento || t.fundo || "—",
           tipo: t.tipo || "—",
           cidade: t.cidade || "—",
+          bairro: t.bairro || "—",
+          endereco: t.endereco || "—",
           topografia: t.topografia || "—",
           vendedor: t.vendedor || "—",
           contato: t.contato || "—"
@@ -25,7 +36,10 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
 
-      if (produtos.length === 0) return;
+      if (produtos.length === 0) {
+        initGaleria([]);
+        return;
+      }
 
       initTicker(produtos);
 
@@ -39,9 +53,12 @@ document.addEventListener("DOMContentLoaded", () => {
       criarCarrossel(".track2", carrosel2, "duas2", "uno2");
       criarCarrossel(".track3", carrosel3, "duas3", "uno3");
 
-      initGaleria(produtos);
+      initGaleriaPaginada(produtos);
     })
-    .catch(err => console.error("Erro ao carregar terrenos:", err));
+    .catch(err => {
+      console.error("Erro ao carregar terrenos:", err);
+      initGaleria([]);
+    });
 });
 
 // ============ PRIMEIRO CARROSSEL (banner principal) ============
@@ -165,17 +182,27 @@ function criarCarrossel(trackSelector, produtos, idBtnAvancar, idBtnVoltar, visi
   const btnAvancar = document.getElementById(idBtnAvancar);
   const btnVoltar = document.getElementById(idBtnVoltar);
 
-  if (!track || !btnAvancar || !btnVoltar || !produtos || produtos.length === 0) {
+  if (!track || !produtos || produtos.length === 0) {
     console.warn("Elemento não encontrado ou sem produtos para o carrossel:", trackSelector);
     return;
   }
 
-  let page = visiveis;
-  const extended = [
+  const precisaLoop = produtos.length > visiveis;
+  let page = precisaLoop ? visiveis : 0;
+  const extended = precisaLoop ? [
     ...produtos.slice(-visiveis),
     ...produtos,
     ...produtos.slice(0, visiveis)
-  ];
+  ] : produtos;
+
+  track.classList.toggle("single-item", produtos.length === 1);
+
+  // Oculta setas (.passe e .duas) quando não há itens suficientes para rolar
+  const parentDivisao = track.closest('.divisao');
+  if (parentDivisao) {
+    const setas = parentDivisao.querySelectorAll('.passe, .duas');
+    setas.forEach(s => s.style.display = precisaLoop ? "" : "none");
+  }
 
   track.innerHTML = '';
 
@@ -240,91 +267,193 @@ function criarCarrossel(trackSelector, produtos, idBtnAvancar, idBtnVoltar, visi
   }
 
   function update(animate = true) {
+    if (!precisaLoop) {
+      track.style.transition = "none";
+      track.style.transform = "translateX(0px)";
+      return;
+    }
     const step = getStep();
     if (step === 0) return;
     track.style.transition = animate ? "transform 0.3s ease" : "none";
     track.style.transform = `translateX(-${page * step}px)`;
   }
 
-  let startX = 0;
-  let currentX = 0;
-  let isDragging = false;
-
-  track.addEventListener("touchstart", (e) => {
-    startX = e.touches[0].clientX;
-    isDragging = true;
-    track.style.transition = "none";
-  });
-
-  track.addEventListener("touchmove", (e) => {
-    if (!isDragging) return;
-    currentX = e.touches[0].clientX;
-    const delta = startX - currentX;
-    const step = getStep();
-    track.style.transform = `translateX(-${page * step + delta}px)`;
-  });
-
-  track.addEventListener("touchend", () => {
-    if (!isDragging) return;
-    isDragging = false;
-    const delta = startX - currentX;
-    const step = getStep();
-    track.style.transition = "transform 0.3s ease";
-
-    if (Math.abs(delta) > step / 4) {
-      if (delta > 0) {
+  if (!precisaLoop) {
+    if (btnAvancar) {
+      btnAvancar.style.opacity = "0.2";
+      btnAvancar.style.pointerEvents = "none";
+    }
+    if (btnVoltar) {
+      btnVoltar.style.opacity = "0.2";
+      btnVoltar.style.pointerEvents = "none";
+    }
+  } else {
+    if (btnAvancar) {
+      btnAvancar.style.opacity = "1";
+      btnAvancar.style.pointerEvents = "auto";
+      btnAvancar.addEventListener("click", () => {
         page++;
-      } else {
+        update();
+        if (page >= produtos.length + visiveis) {
+          setTimeout(() => {
+            page = visiveis;
+            update(false);
+          }, 300);
+        }
+      });
+    }
+
+    if (btnVoltar) {
+      btnVoltar.style.opacity = "1";
+      btnVoltar.style.pointerEvents = "auto";
+      btnVoltar.addEventListener("click", () => {
         page--;
+        update();
+        if (page < visiveis) {
+          setTimeout(() => {
+            page = produtos.length + visiveis - 1;
+            update(false);
+          }, 300);
+        }
+      });
+    }
+
+    let startX = 0;
+    let currentX = 0;
+    let isDragging = false;
+
+    track.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+      track.style.transition = "none";
+    });
+
+    track.addEventListener("touchmove", (e) => {
+      if (!isDragging) return;
+      currentX = e.touches[0].clientX;
+      const delta = startX - currentX;
+      const step = getStep();
+      track.style.transform = `translateX(-${page * step + delta}px)`;
+    });
+
+    track.addEventListener("touchend", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      const delta = startX - currentX;
+      const step = getStep();
+      track.style.transition = "transform 0.3s ease";
+
+      if (Math.abs(delta) > step / 4) {
+        if (delta > 0) {
+          page++;
+        } else {
+          page--;
+        }
       }
-    }
 
-    if (page >= produtos.length + visiveis) {
-      page = visiveis;
-      update(false);
-    }
-    if (page < visiveis) {
-      page = produtos.length + visiveis - 1;
-      update(false);
-    }
-    update();
-  });
-
-  let resizeTimeout;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      const maxPage = produtos.length + visiveis - 1;
-      if (page > maxPage) page = maxPage;
-      if (page < visiveis) page = visiveis;
-      update(false);
-    }, 150);
-  });
-
-  btnAvancar.addEventListener("click", () => {
-    page++;
-    update();
-    if (page >= produtos.length + visiveis) {
-      setTimeout(() => {
+      if (page >= produtos.length + visiveis) {
         page = visiveis;
         update(false);
-      }, 300);
-    }
-  });
-
-  btnVoltar.addEventListener("click", () => {
-    page--;
-    update();
-    if (page < visiveis) {
-      setTimeout(() => {
+      }
+      if (page < visiveis) {
         page = produtos.length + visiveis - 1;
         update(false);
-      }, 300);
-    }
-  });
+      }
+      update();
+    });
+
+    let resizeTimeout;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        const maxPage = produtos.length + visiveis - 1;
+        if (page > maxPage) page = maxPage;
+        if (page < visiveis) page = visiveis;
+        update(false);
+      }, 150);
+    });
+  }
 
   window.addEventListener("load", () => setTimeout(update, 100));
   setTimeout(update, 100);
+}
+
+// ============ SKELETON LOADING & PAGINAÇÃO (Semana 5) ============
+function renderIniciarSkeletons(count = 6) {
+  const tota = document.querySelector(".total");
+  if (!tota) return;
+  tota.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const skel = document.createElement("div");
+    skel.className = "skeleton-card";
+    skel.setAttribute("aria-hidden", "true");
+    skel.innerHTML = `
+      <div class="skeleton-img skeleton-shimmer"></div>
+      <div class="skeleton-body">
+        <div class="skeleton-line skeleton-shimmer"></div>
+        <div class="skeleton-badges">
+          <div class="skeleton-badge skeleton-shimmer"></div>
+          <div class="skeleton-badge skeleton-shimmer"></div>
+        </div>
+        <div class="skeleton-dims">
+          <div class="skeleton-dim skeleton-shimmer"></div>
+          <div class="skeleton-dim skeleton-shimmer"></div>
+          <div class="skeleton-dim skeleton-shimmer"></div>
+        </div>
+        <div class="skeleton-btn skeleton-shimmer"></div>
+      </div>
+    `;
+    tota.appendChild(skel);
+  }
+}
+
+function initGaleriaPaginada(produtos, itemsPerPage = 12) {
+  let currentPage = 1;
+  const paginationEl = document.getElementById("iniciar-pagination");
+
+  const renderPage = () => {
+    const totalPages = Math.max(1, Math.ceil(produtos.length / itemsPerPage));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * itemsPerPage;
+    initGaleria(produtos.slice(start, start + itemsPerPage));
+
+    if (!paginationEl) return;
+    paginationEl.innerHTML = "";
+    if (totalPages <= 1) return;
+
+    const createBtn = (label, page, disabled = false, active = false) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `page-btn${active ? " active" : ""}`;
+      btn.textContent = label;
+      btn.disabled = disabled;
+      if (!disabled && !active) {
+        btn.addEventListener("click", () => {
+          currentPage = page;
+          renderPage();
+          const grid = document.querySelector(".total");
+          if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      return btn;
+    };
+
+    paginationEl.appendChild(createBtn("Anterior", currentPage - 1, currentPage === 1));
+    for (let i = 1; i <= totalPages; i++) {
+      if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
+        paginationEl.appendChild(createBtn(String(i), i, false, i === currentPage));
+      } else if (Math.abs(i - currentPage) === 2) {
+        const span = document.createElement("span");
+        span.className = "page-ellipsis";
+        span.textContent = "...";
+        paginationEl.appendChild(span);
+      }
+    }
+    paginationEl.appendChild(createBtn("Próxima", currentPage + 1, currentPage === totalPages));
+  };
+
+  renderPage();
 }
 
 // ============ GRADE PRINCIPAL (Galeria) ============
