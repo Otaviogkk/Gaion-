@@ -1,20 +1,3 @@
-"""
-api1.py — Backend Gaion (Marketplace de Terrenos e Loteamentos)
-==============================================================
-Escopo: Semanas 1 e 2 (Entregas do Cauã - Back-end Lead)
-Stack : Python (Flask + SQLAlchemy), PostgreSQL, JWT, Argon2id
-
-SEMANA 1 (Fundação e Autenticação Segura):
-  - Hashing seguro de senhas com Argon2id (RFC 9106)
-  - Autenticação e emissão de tokens JWT Bearer
-  - Proteção de rotas via decorators (@requer_autenticacao, @requer_vendedor)
-  - Validação estrita de dados (CPF com dígitos verificadores e senha forte)
-
-SEMANA 2 (Cadastro de Terrenos e Upload Seguro):
-  - POST /api/terrenos com upload rígido (máx 5MB por foto, apenas jpg/jpeg/png/webp)
-  - Nomes únicos com uuid4 para fotos (sem manter nomes originais de clientes)
-  - Rota GET /api/terrenos/meus-anuncios (apenas terrenos do vendedor logado)
-"""
 
 import os
 import re
@@ -29,9 +12,7 @@ try:
 except ImportError:
     pass
 
-# ──────────────────────────────────────────────────────────────────────────────
-# SEMANA 1 (Cauã): Segurança, Argon2id e JWT
-# ──────────────────────────────────────────────────────────────────────────────
+
 try:
     from argon2 import PasswordHasher
     from argon2.exceptions import InvalidHashError, VerificationError
@@ -59,7 +40,7 @@ app = Flask(
 
 app.config["JSON_SORT_KEYS"] = False
 
-# ── Configuração do Banco de Dados (Exclusivo PostgreSQL) ─────────────────────
+
 DATABASE_URL = os.environ.get("DATABASE_URL")
 if not DATABASE_URL:
     user = os.environ.get("DB_USER", "postgres")
@@ -69,7 +50,7 @@ if not DATABASE_URL:
     dbname = os.environ.get("DB_NAME", "gaion")
     DATABASE_URL = f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{dbname}"
 
-# Heroku/Render compatibilidade: converte postgres:// para postgresql+psycopg2://
+
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
 elif DATABASE_URL.startswith("postgresql://") and "+psycopg2" not in DATABASE_URL:
@@ -88,7 +69,7 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     },
 }
 
-# ── SEMANA 2 (Cauã): Upload Seguro de Imagens ────────────────────────────────
+
 UPLOAD_FOLDER = os.path.join(app.root_path, "Gaion", "imagens", "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
@@ -96,7 +77,7 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # Limite de 5MB por foto
 EXTENSOES_PERMITIDAS = {"jpg", "jpeg", "png", "webp"}
 
-# ── SEMANA 1 (Cauã): Chave JWT ───────────────────────────────────────────────
+
 JWT_SECRET = os.environ.get("GAION_JWT_SECRET", "troque-por-uma-chave-secreta-forte-com-32-chars")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_SECONDS = int(os.environ.get("JWT_EXPIRE_SECONDS", 3600))  # 1 hora
@@ -104,9 +85,6 @@ JWT_EXPIRE_SECONDS = int(os.environ.get("JWT_EXPIRE_SECONDS", 3600))  # 1 hora
 db = SQLAlchemy(app)
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# CORS e Cabeçalhos de Segurança
-# ══════════════════════════════════════════════════════════════════════════════
 
 @app.after_request
 def aplicar_seguranca_headers(response):
@@ -121,12 +99,9 @@ def aplicar_seguranca_headers(response):
     return response
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# MODELOS (Semanas 1 e 2)
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 class Cliente(db.Model):
-    """Modelo de Usuário (Comprador ou Vendedor/Corretor)."""
     __tablename__ = "clientes"
     __table_args__ = (
         UniqueConstraint("email", name="uq_clientes_email"),
@@ -149,7 +124,6 @@ class Cliente(db.Model):
     foto = db.Column(db.String(255), nullable=True)
     criado_em = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
 
-    # Semana 1: Hashing seguro
     def definir_senha(self, senha: str) -> None:
         if _ARGON2_DISPONIVEL:
             self.senha_hash = _hasher.hash(senha)
@@ -200,9 +174,6 @@ class Terreno(db.Model):
     criado_em = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# SEMANA 1 (Cauã): Gestão de JWT e Proteção de Rotas
-# ══════════════════════════════════════════════════════════════════════════════
 
 def _gerar_jwt(id_usuario: int, is_vendedor: bool) -> str:
     if not _ARGON2_DISPONIVEL:
@@ -234,7 +205,7 @@ def _validar_jwt(token: str) -> dict | None:
 
 
 def requer_autenticacao(f):
-    """Decorator de rota protegida via Bearer Token (Semana 1)."""
+
     @wraps(f)
     def decorated(*args, **kwargs):
         header = request.headers.get("Authorization", "")
@@ -266,10 +237,6 @@ def requer_vendedor(f):
     return decorated
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# SEMANA 1 & 2: Validações (CPF, Senha, Imagens)
-# ══════════════════════════════════════════════════════════════════════════════
-
 def _normalizar_cpf(v: str) -> str:
     return re.sub(r"[.\-\s]", "", v)
 
@@ -296,14 +263,13 @@ def _extensao_permitida(filename: str) -> bool:
 
 
 def _salvar_fotos_seguras(arquivos) -> list[str]:
-    """Salva imagens validando tamanho e formato, gerando nomes uuid4 únicos (Semana 2)."""
     nomes_salvos = []
     for foto in arquivos:
         if not foto or not foto.filename:
             continue
         if not _extensao_permitida(foto.filename):
             continue
-        # Validação de tamanho (máx 5MB)
+        
         foto.seek(0, 2)
         tam = foto.tell()
         foto.seek(0)
@@ -315,11 +281,6 @@ def _salvar_fotos_seguras(arquivos) -> list[str]:
         foto.save(os.path.join(app.config["UPLOAD_FOLDER"], nome_unico))
         nomes_salvos.append(nome_unico)
     return nomes_salvos
-
-
-# ══════════════════════════════════════════════════════════════════════════════
-# ROTAS VISUAIS / PÁGINAS E ARQUIVOS ESTÁTICOS
-# ══════════════════════════════════════════════════════════════════════════════
 
 @app.route("/", methods=["GET"])
 @app.route("/cadastro", methods=["GET"])
@@ -360,10 +321,6 @@ def pagina_painel():
 def pagina_iniciar():
     return send_from_directory(os.path.join(app.root_path, "Gaion", "in"), "iniciar.html")
 
-
-# ══════════════════════════════════════════════════════════════════════════════
-# ROTAS DA SEMANA 1: Autenticação e Usuário
-# ══════════════════════════════════════════════════════════════════════════════
 
 @app.route("/api/cadastro", methods=["POST", "OPTIONS"])
 def api_cadastro():
@@ -505,13 +462,11 @@ def _serializar_usuario(u: Cliente) -> dict:
 @app.route("/api/usuario/me", methods=["GET"])
 @requer_autenticacao
 def get_usuario_me():
-    """Retorna dados do usuário autenticado pelo JWT."""
     return jsonify(_serializar_usuario(g.usuario_atual)), 200
 
 
 @app.route("/api/usuario/<int:usuario_id>", methods=["GET"])
 def get_usuario_por_id(usuario_id: int):
-    """Retorna dados do usuário pelo ID (usado na sincronização do perfil)."""
     u = db.session.get(Cliente, usuario_id)
     if not u:
         return jsonify({"sucesso": False, "mensagem": "Usuário não encontrado."}), 404
@@ -520,7 +475,6 @@ def get_usuario_por_id(usuario_id: int):
 
 @app.route("/api/usuario/<int:usuario_id>/terrenos/count", methods=["GET"])
 def contar_terrenos_usuario(usuario_id: int):
-    """Retorna a quantidade de anúncios cadastrados pelo usuário."""
     count = db.session.query(Terreno).filter_by(id_usuario=usuario_id).count()
     return jsonify({"count": count}), 200
 
@@ -600,21 +554,16 @@ def atualizar_usuario(usuario_id: int = None):
         return jsonify({"sucesso": False, "mensagem": f"Erro interno ao salvar perfil: {str(e)}"}), 500
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-# ROTAS DA SEMANA 2: Terrenos e Upload Seguro
-# ══════════════════════════════════════════════════════════════════════════════
+
 
 @app.route("/api/terrenos", methods=["POST", "OPTIONS"])
 @requer_vendedor
 def cadastrar_terreno():
-    """Cadastro de terreno com imagens seguras (Semana 2). Exige vendedor logado."""
     if request.method == "OPTIONS":
         return jsonify({}), 200
 
     if not request.form and not request.files:
         return jsonify({"sucesso": False, "mensagem": "Nenhum dado enviado."}), 400
-
-    # Upload e validação estrita de imagens
     fotos_salvas = _salvar_fotos_seguras(request.files.getlist("images"))
 
     try:
@@ -649,7 +598,7 @@ def cadastrar_terreno():
 @app.route("/api/terrenos/meus-anuncios", methods=["GET"])
 @requer_autenticacao
 def listar_meus_anuncios():
-    """Lista apenas anúncios pertencentes ao usuário logado (Semana 2)."""
+    """Lista apenas anúncios pertencentes ao usuário logado ."""
     terrenos = (
         db.session.query(Terreno)
         .filter_by(id_usuario=g.usuario_atual.id)
@@ -709,7 +658,6 @@ def listar_todos_terrenos():
 
 @app.route("/api/terrenos/<int:terreno_id>", methods=["GET"])
 def obter_terreno(terreno_id: int):
-    """Retorna os detalhes completos de um terreno específico para a tela de compra."""
     t = db.session.get(Terreno, terreno_id)
     if not t:
         return jsonify({"sucesso": False, "mensagem": "Terreno não encontrado."}), 404
@@ -743,7 +691,7 @@ def obter_terreno(terreno_id: int):
     }), 200
 
 
-# ── Servir Imagens e Verificação de Saúde ─────────────────────────────────────
+
 @app.route("/Gaion/imagens/uploads/<path:filename>", methods=["GET"])
 @app.route("/imagens/uploads/<path:filename>", methods=["GET"])
 def servir_upload(filename: str):
